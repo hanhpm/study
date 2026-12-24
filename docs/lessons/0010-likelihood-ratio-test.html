@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Hd4rU/0TG8yi6vHptGsu0hSBDKjHTqdN1Wqk21p7ZsY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 10: The likelihood ratio test</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 10 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>The likelihood ratio test</h1>
+<p class="lead">Problem 3 of paper A is Exercise 5.8(f) from <span title="This file is only on your own computer">Lecture 10, slide 12</span>, word for word. You will solve it here.</p>
+<h2>Maths first: a test is a court case</h2>
+<p>H₀ is “not guilty”. We keep H₀ unless the data are very hard to explain with it.</p>
+<p>α = 0.05 means: if H₀ is true, we wrongly reject it in <b>5 out of 100</b> cases. We choose that number ourselves.</p>
+<p>Here α is an error rate. It has nothing to do with the α in session 5.</p>
+<div class="ask" data-num="10" data-tol="0.01" data-hint="5 out of every 100."><p>H₀ is true in 200 studies. With α = 0.05, how many reject it by mistake, on average?</p><template><p>0.05 × 200 = 10</p></template></div>
+<h2>The smallest of many</h2>
+<p>If the <b>smallest</b> number is above 3, then <b>all</b> numbers are above 3. For independent numbers, multiply their chances.</p>
+<div class="ask" data-num="0.125" data-tol="0.001" data-hint="0.5 × 0.5 × 0.5."><p>Each of 3 numbers is above c with chance 0.5. The chance that all three are = ?</p><template><p>0.125</p></template></div>
+<h2>log undoes exp</h2>
+<p>log(e⁵) = 5. So to free an unknown from a power, take the log on both sides:</p><div class="eq">e<sup>−2c</sup> = 0.05 &nbsp;⟹&nbsp; −2c = log 0.05 ≈ −3 &nbsp;⟹&nbsp; c ≈ 1.5</div>
+<div class="ask" data-num="-4" data-tol="0.001" data-hint="log and e cancel each other."><p>log(e⁻⁴) = ?</p><template><p>−4</p></template></div>
+<h2>The recipe</h2>
+<p>From <span title="This file is only on your own computer">Lecture 10, slide 11</span>. The paper gives no hypotheses, so state them yourself: H₀: θ = θ₀ against H₁: θ ≠ θ₀.</p>
+<ol><li>Write L(θ).</li><li>Find the MLE θ̂.</li><li>Form Λ = L(θ₀) / L(θ̂). It is between 0 and 1.</li><li>Reject H₀ if Λ ≤ k. Choose k so that a true H₀ is rejected with probability α.</li></ol>
+<div class="ask" data-choice><p>Λ is close to 0. What does that say about θ₀?</p><ul><li data-right data-why="Correct. The best θ explains the data far better, so we reject.">It explains the data badly</li><li data-why="Then Λ would be close to 1.">It explains the data well</li><li data-why="Λ compares two likelihoods. It is not a value of θ.">It is very close to zero</li></ul></div>
+<h2>Step 1: the likelihood</h2>
+<p>f<sub>θ</sub>(x) = e<sup>−(x−θ)</sup> for x ≥ θ, and 0 below θ. So θ is the smallest value the data can take. Write x<sub>(1)</sub> for the smallest observation.</p>
+<div class="eq">L(θ) = e<sup>−Σx<sub>i</sub> + nθ</sup> &nbsp;if θ ≤ x<sub>(1)</sub>, &nbsp;and&nbsp; L(θ) = 0 &nbsp;if θ &gt; x<sub>(1)</sub></div>
+<h2>Step 2: the MLE</h2>
+<div class="ask" data-choice><p>L(θ) grows with θ until it drops to 0. So θ̂ is</p><ul><li data-why="Some data lie below the average, so L would be 0 there.">the average, x̄</li><li data-why="That matches the mean of the distribution, but it is not where L is largest.">the average minus 1</li><li data-right data-why="Correct. Go as far right as possible before L becomes 0. Do not differentiate here.">the smallest value, x<sub>(1)</sub></li></ul></div>
+<h2>Step 3: the ratio</h2>
+<div class="eq">Λ = e<sup>−n(x<sub>(1)</sub> − θ₀)</sup> &nbsp;if x<sub>(1)</sub> ≥ θ₀, &nbsp;and&nbsp; Λ = 0 &nbsp;if x<sub>(1)</sub> &lt; θ₀</div>
+<p>The Σx cancels. Λ is small when x<sub>(1)</sub> is far above θ₀.</p>
+<div class="ask" data-choice><p>You test θ₀ = 2 and one observation is 1.9. What do you do?</p><ul><li data-right data-why="Correct. Under θ₀ = 2, a value of 1.9 is impossible, so Λ = 0.">Reject at once</li><li data-why="Close is not enough: below θ₀ the density is exactly 0.">Do not reject, it is close</li><li data-why="The impossible value is already there.">Collect a larger sample</li></ul></div>
+<h2>Step 4: the critical value</h2>
+<p>Under H₀, the chance that all n values exceed θ₀ + c is (e<sup>−c</sup>)<sup>n</sup> = e<sup>−nc</sup>. Set that equal to α:</p>
+<div class="eq">c = <span class="frac"><span>log(1/α)</span><span>n</span></span>. &nbsp; Reject H₀ if &nbsp;x<sub>(1)</sub> &lt; θ₀ &nbsp;or&nbsp; x<sub>(1)</sub> &gt; θ₀ + <span class="frac"><span>log(1/α)</span><span>n</span></span></div>
+<p>In terms of Λ, this is simply k = α.</p>
+<div class="ask" data-num="0.2996" data-tol="0.002" data-hint="log(1/0.05) = log 20. Divide by n."><p>n = 10 and α = 0.05. With log 20 ≈ 3.00, c = ?</p><template><p>3.00 / 10 = 0.300</p></template></div>
+<div class="ask" data-num="0.0183" data-tol="0.0008" data-hint="exp(−10 × 0.4)." data-ok="Below 0.05, so reject. Also 2.4 is above 2.3."><p>θ₀ = 2 and the smallest of the 10 values is 2.4. Λ = ?</p><template><p>e⁻⁴ ≈ 0.018</p></template></div>
+<p class="src">Do not use Wilks’ theorem (−2 log Λ → χ²) here. It needs a range of x that does not depend on θ.</p>
+<h2>One more from the same slide</h2>
+<div class="ask" data-choice><p>Exercise 5.8(c): X ∼ N(θ, 1), so θ̂ = x̄. Which is Λ?</p><ul><li data-why="The normal density has a square in the exponent.">exp(−n(x̄ − θ₀))</li><li data-right data-why="Correct. So rejecting for small Λ means rejecting when |x̄ − θ₀| is large.">exp(−n(x̄ − θ₀)²/2)</li><li data-why="All n observations contribute, so n must appear.">exp(−(x̄ − θ₀)²/2)</li></ul></div>
+<div class="ask" data-self><p>On paper: write all four steps for Problem 3.</p><template><p>L(θ) = e<sup>−Σx+nθ</sup> for θ ≤ x<sub>(1)</sub>. θ̂ = x<sub>(1)</sub>. Λ = e<sup>−n(x<sub>(1)</sub>−θ₀)</sup>, or 0 if x<sub>(1)</sub> &lt; θ₀. Reject if x<sub>(1)</sub> &lt; θ₀ or x<sub>(1)</sub> &gt; θ₀ + log(1/α)/n.</p></template></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “likelihood ratio test” and a density that starts at θ.</li><li><b>You write</b> H₀ and H₁, L, θ̂ = the smallest value, Λ, and the rule for rejecting.</li><li><b>You check:</b> Λ is between 0 and 1.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">Lecture 10, slides 11 to 14</span>. More practice on tests: <span title="This file is only on your own computer">MIT class 17 problems</span> (<span title="This file is only on your own computer">solutions</span>).</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-10";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

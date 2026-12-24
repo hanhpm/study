@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-page sheet</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body class="sheet"><main>
+<p class="nav"><a href="../lessons/index.html">All sessions</a> · Prints on one page, so the second is free for your own notes</p>
+<h1>Statistics exam: two-page sheet</h1>
+<h2>Bayes and networks</h2>
+<p>P(B) = Σ P(B | A<sub>i</sub>) P(A<sub>i</sub>). &nbsp; P(A<sub>k</sub> | B) = P(B | A<sub>k</sub>) P(A<sub>k</sub>) / P(B). &nbsp; Network: product of P(node | parents). Unobserved node with nothing observed below it: drop it.</p>
+<p>X₁ → X₂ → X₃, given X₃: top(x₁) = P(x₁) Σ<sub>x₂</sub> P(x₂ | x₁) P(x₃ | x₂). The largest top wins; divide by the sum of tops.</p>
+<h2>Maximum likelihood</h2>
+<p>L(θ) = ∏ f<sub>θ</sub>(x<sub>i</sub>), ℓ = log L, solve ℓ′ = 0. If the range of x depends on θ, do not differentiate: look at where L drops to 0.</p>
+<table><tr><th>Model</th><th>MLE</th><th>Λ = L(θ₀)/L(θ̂)</th></tr>
+<tr><td>Ber(θ)</td><td>x̄</td><td>(θ₀/x̄)<sup>nx̄</sup> ((1−θ₀)/(1−x̄))<sup>n(1−x̄)</sup></td></tr>
+<tr><td>Pois(θ)</td><td>x̄</td><td>(θ₀/x̄)<sup>nx̄</sup> e<sup>−n(θ₀−x̄)</sup></td></tr>
+<tr><td>Exp, mean θ</td><td>x̄</td><td>(x̄/θ₀)<sup>n</sup> e<sup>−n(x̄/θ₀−1)</sup></td></tr>
+<tr><td>N(θ, 1)</td><td>x̄</td><td>e<sup>−n(x̄−θ₀)²/2</sup></td></tr>
+<tr><td>N(0, θ)</td><td>θ̂ = Σx²/n</td><td>(θ̂/θ₀)<sup>n/2</sup> e<sup>−(n/2)(θ̂/θ₀−1)</sup></td></tr>
+<tr><td>Unif(0, θ)</td><td>max x</td><td>(max x/θ₀)<sup>n</sup>, or 0 if max x &gt; θ₀</td></tr>
+<tr><td>e<sup>−(x−θ)</sup>, x ≥ θ</td><td>min x</td><td>e<sup>−n(min x−θ₀)</sup>, or 0 if min x &lt; θ₀</td></tr></table>
+<p>N(μ, σ²): μ̂ = x̄, σ̂² = Σ(x − x̄)²/n. &nbsp; Newton: θ ← θ − ℓ′(θ)/ℓ″(θ).</p>
+<h2>Two-dimensional Gaussian, mean 0, Σ = <span class="mx"><span>α</span><span>β</span><span>β</span><span>α</span></span></h2>
+<p>f = (2π)⁻¹ (α² − β²)<sup>−1/2</sup> exp(−(αx² − 2βxy + αy²) / (2(α² − β²))), with α &gt; |β|.</p>
+<p>X | Y = y ∼ N(βy/α, (α² − β²)/α). &nbsp; α̂ = Σ(x² + y²)/(2n), β̂ = Σxy/n (use s = α + β, d = α − β).</p>
+<h2>EM</h2>
+<p>E: r<sub>i</sub> = P(z<sub>i</sub> | x<sub>i</sub>, θ<sub>old</sub>) = prior × density / sum. &nbsp; M: maximise Σ r × log(prior × density). Repeat until the change is below ε.</p>
+<p><b>Coins:</b> a₁ = λ₀, a<sub>t</sub> = λa<sub>t−1</sub> + (1 − λ)(1 − a<sub>t−1</sub>). r<sub>t</sub>(X) = a<sub>t</sub> P(O<sub>t</sub> | X) / [a<sub>t</sub> P(O<sub>t</sub> | X) + (1 − a<sub>t</sub>) P(O<sub>t</sub> | Y)]. <span class="hat">p̂</span><sub>X</sub> = Σ r<sub>t</sub>(X)O<sub>t</sub> / Σ r<sub>t</sub>(X).</p>
+<p><b>Mixture with ±ρ:</b> r⁰ = 1/(1 + exp(−2ρuv/(1 − ρ²))). S = mean of u² + v², T = mean of (r⁰ − r¹)uv. ℓ = const − (n/2)log(1 − ρ²) − n(S − 2ρT)/(2(1 − ρ²)). Solve ρ³ − Tρ² + (S − 1)ρ − T = 0. Do not start at 0.</p>
+<p><b>Gaussian mixture:</b> N<sub>k</sub> = Σ r<sub>ik</sub>, μ<sub>k</sub> = Σ r<sub>ik</sub>x<sub>i</sub>/N<sub>k</sub>, Σ<sub>k</sub> = Σ r<sub>ik</sub>(x<sub>i</sub> − μ<sub>k</sub>)(x<sub>i</sub> − μ<sub>k</sub>)ᵀ/N<sub>k</sub>, π<sub>k</sub> = N<sub>k</sub>/n.</p>
+<h2>Tests</h2>
+<p>State H₀: θ = θ₀ and H₁. Reject if Λ ≤ k, with P(reject | H₀) = α. Regular models: −2 log Λ ≈ χ²(1); 5% limit 3.84.</p>
+<p>e<sup>−(x−θ)</sup>: reject if min x &lt; θ₀ or min x &gt; θ₀ + log(1/α)/n. &nbsp; Neyman–Pearson: reject if L(θ₀)/L(θ₁) ≤ k.</p>
+<p>z-test, σ = 1, H₁: θ &gt; 0: reject if x̄ &gt; 1.645/√n; power 1 − Φ(1.645 − √nθ). &nbsp; t = (x̄ − μ₀)/(s/√n), n − 1 degrees of freedom.</p>
+<h2>Bayes for a parameter</h2>
+<p>Posterior ∝ prior × likelihood. Beta(a, b) with Bernoulli: Beta(a + Σx, b + n − Σx), mean (a + Σx)/(a + b + n). Gamma(a, b) with Poisson: Gamma(a + Σx, b + n).</p>
+</main></body></html>

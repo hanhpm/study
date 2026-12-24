@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dWtF6jVqkip9qd2EfEkzoSog1qpqCNHKIHLk+ZWpHz0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 2: The hidden coin</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 2 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>The hidden coin</h1>
+<p class="lead">You will finish the first two questions of Problem 2 in <span title="This file is only on your own computer">past paper B</span>.</p>
+<p class="src">Warm up, 5 minutes: <a class="video" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=i5oND7rHtFs">Introducing Markov Chains</a>.</p><h2>Maths first: letters are boxes</h2>
+<p>λ (“lambda”) is only a number with a name. If λ = 0.7, write 0.7 wherever you see λ.</p>
+<p>A small number below a letter counts steps. C₂ is “the coin at step 2”. C<sub>t</sub> is “the coin at step t”, for any t.</p>
+<p>If something happens with chance λ, it fails to happen with chance <b>1 − λ</b>.</p>
+<div class="ask" data-num="0.3" data-tol="0.001" data-hint="Take 0.7 away from 1."><p>λ = 0.7. What is 1 − λ?</p><template><p>1 − 0.7 = 0.3</p></template></div>
+<h2>Powers as a switch</h2>
+<p>Any number to the power 1 is itself. Any number to the power 0 is 1. So a power can switch a factor on or off:</p><div class="eq">0.8¹ × 0.2⁰ = 0.8 × 1 = 0.8</div>
+<div class="ask" data-num="0.2" data-tol="0.001" data-hint="0.8⁰ is 1."><p>0.8⁰ × 0.2¹ = ?</p><template><p>1 × 0.2 = 0.2</p></template></div>
+<h2>The machine</h2>
+<p>A machine holds two coins, X and Y. At each step it secretly picks one and tosses it. You see the toss, never the coin.</p>
+<ul><li>C<sub>t</sub> is the hidden coin at step t. O<sub>t</sub> is the result: 1 for head, 0 for tail.</li>
+<li>Start: the first coin is X with probability λ₀.</li>
+<li>After that, the machine <b>keeps the same coin</b> with probability λ.</li>
+<li>Heads: coin X with probability p<sub>X</sub>, coin Y with probability p<sub>Y</sub>.</li></ul>
+<div class="ask" data-choice><p>What does 1 − λ mean?</p><ul><li data-why="Only if the current coin is X. From Y, it leads to X.">The next coin is Y</li><li data-right data-why="Correct. X becomes Y, or Y becomes X.">The machine switches coins</li><li data-why="λ is about picking the coin, not about the toss.">The next toss is tail</li></ul></div>
+<h2>Question 1a: the prior</h2>
+<p>There are two ways to hold X at step 2: it was X and stayed, or it was Y and switched. Multiply along each path, then add, as in session 1.</p>
+<div class="eq">P(C₂ = X) = λ₀ λ + (1 − λ₀)(1 − λ)</div>
+<p>With λ₀ = 0.6 and λ = 0.7, that is 0.6 × 0.7 + 0.4 × 0.3 = <b>0.54</b>. So P(C₂ = Y) = 0.46.</p>
+<div class="ask" data-num="0.516" data-tol="0.0006" data-hint="Start from 0.54 and 0.46. Stay with X: 0.7. Switch from Y: 0.3."><p>Same rule, one step later: P(C₃ = X) = ?</p><template><p>0.54 × 0.7 + 0.46 × 0.3 = 0.378 + 0.138 = 0.516</p></template></div>
+<p>In the exam, name it a<sub>t</sub> = P(C<sub>t</sub> = X) and write one line that covers every step:</p>
+<div class="eq">a₁ = λ₀, &nbsp; a<sub>t</sub> = λ a<sub>t−1</sub> + (1 − λ)(1 − a<sub>t−1</sub>), &nbsp; P(C<sub>t</sub> = Y) = 1 − a<sub>t</sub></div>
+<h2>Question 1b</h2>
+<p>This one only checks that you read the text: P(O<sub>t</sub> = 1 | C<sub>t</sub> = X) = p<sub>X</sub> and P(O<sub>t</sub> = 1 | C<sub>t</sub> = Y) = p<sub>Y</sub>.</p>
+<h2>Question 2: the E-step</h2>
+<p>You saw a toss. Which coin made it? That is Bayes again: your path over all paths.</p>
+<div class="eq">r<sub>t</sub>(X) = P(C<sub>t</sub> = X | O<sub>t</sub>) = <span class="frac"><span>prior of X × chance that X gives O<sub>t</sub></span><span>the same for X + the same for Y</span></span></div>
+<p>The paper calls r<sub>t</sub> the “respondent”. Your lecture calls it the <b>responsibility</b> (<span title="This file is only on your own computer">slide 25</span>). They are the same thing.</p>
+<p>Take p<sub>X</sub> = 0.8, p<sub>Y</sub> = 0.3. At step 1 you see a <b>head</b>:</p>
+<div class="eq">r₁(X) = <span class="frac"><span>0.6 × 0.8</span><span>0.6 × 0.8 + 0.4 × 0.3</span></span> = <span class="frac"><span>0.48</span><span>0.60</span></span> = 0.8</div>
+<div class="ask" data-choice><p>At step 2 you see a <b>tail</b>. What multiplies the prior of X?</p><ul><li data-why="That is the chance of a head.">p<sub>X</sub></li><li data-right data-why="Correct. Coin X shows tail with probability 1 − 0.8 = 0.2.">1 − p<sub>X</sub></li><li data-why="That belongs to picking the coin. It is already inside the prior.">1 − λ</li></ul></div>
+<div class="ask" data-num="0.2512" data-tol="0.002" data-hint="Priors 0.54 and 0.46. Tail: 0.2 for X and 0.7 for Y." data-ok="A tail points to coin Y."><p>r₂(X) for a tail at step 2 = ?</p><template><p>(0.54 × 0.2) / (0.54 × 0.2 + 0.46 × 0.7) = 0.108 / 0.430 ≈ 0.251</p></template></div>
+<div class="ask" data-num="0.7398" data-tol="0.003" data-hint="Priors 0.516 and 0.484. Head: 0.8 for X and 0.3 for Y."><p>r₃(X) for a head at step 3 = ?</p><template><p>0.4128 / (0.4128 + 0.1452) = 0.4128 / 0.558 ≈ 0.740</p></template></div>
+<h2>The line to write in the exam</h2>
+<div class="eq">r<sub>t</sub>(X) = <span class="frac"><span>a<sub>t</sub> p<sub>X</sub><sup>O<sub>t</sub></sup> (1 − p<sub>X</sub>)<sup>1−O<sub>t</sub></sup></span><span>a<sub>t</sub> p<sub>X</sub><sup>O<sub>t</sub></sup> (1 − p<sub>X</sub>)<sup>1−O<sub>t</sub></sup> + (1 − a<sub>t</sub>) p<sub>Y</sub><sup>O<sub>t</sub></sup> (1 − p<sub>Y</sub>)<sup>1−O<sub>t</sub></sup></span></span>, &nbsp; r<sub>t</sub>(Y) = 1 − r<sub>t</sub>(X)</div>
+<p>The powers are a switch. If O = 1, only p<sub>X</sub> is left. If O = 0, only 1 − p<sub>X</sub> is left.</p>
+<div class="ask" data-self><p>Without looking up: write a₁, a₂, a₃ and r<sub>t</sub>(X) in letters.</p><template><p>a₁ = λ₀; a₂ = λa₁ + (1 − λ)(1 − a₁); a₃ = λa₂ + (1 − λ)(1 − a₂). Then r<sub>t</sub>(X) as in the line to write.</p></template></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> a hidden coin or state at each step, and only results are seen.</li><li><b>You write</b> a₁ = λ₀, the line for a<sub>t</sub>, then prior × chance on top and the sum below.</li><li><b>You check:</b> a head should raise the share of the coin with the larger p.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> For the idea of a hidden variable, <span title="This file is only on your own computer">Lecture 7, slides 18 to 25</span>.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-2";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

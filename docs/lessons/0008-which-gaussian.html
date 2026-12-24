@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yPWBPHcdPTD/M07vUoHA0ncM0+qD1n0ISbQtqVQzCG8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 8: Which Gaussian made this point?</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 8 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>Which Gaussian made this point?</h1>
+<p class="lead">You will finish parts a and b of Problem 2 in <span title="This file is only on your own computer">past paper A</span>. It is the coin idea again, with Gaussians in place of coins.</p>
+<h2>Maths first: exp</h2>
+<p>exp(x) means e<sup>x</sup>, with e ≈ 2.718. Three facts are enough:</p>
+<ul><li>exp(0) = 1</li><li>a large negative number gives almost 0: exp(−5) ≈ 0.007</li><li>dividing means subtracting: e<sup>a</sup> / e<sup>b</sup> = e<sup>a − b</sup></li></ul>
+<div class="ask" data-num="1" data-tol="0.001" data-hint="Subtract the powers: exp(0)."><p>exp(2) / exp(2) = ?</p><template><p>exp(0) = 1</p></template></div>
+<h2>A small trick with fractions</h2>
+<p>Divide the top and the bottom by the same number and the fraction does not change:</p><div class="eq"><span class="frac"><span>A</span><span>A + B</span></span> = <span class="frac"><span>1</span><span>1 + B/A</span></span></div><p>So you only need the ratio B/A. That is why so much cancels today.</p>
+<div class="ask" data-num="0.25" data-tol="0.001" data-hint="B/A = 3, so it is 1 / (1 + 3)."><p>B is 3 times as large as A. A / (A + B) = ?</p><template><p>1 / 4 = 0.25</p></template></div>
+<h2>The model</h2>
+<p>For each point, a hidden fair coin z picks one of two Gaussians. Both have mean zero and variances 1. They differ in one sign: the correlation is ρ if z = 0, and −ρ if z = 1. You see the point x = (u, v), never z.</p>
+<svg viewBox="0 0 520 190" role="img" aria-label="Two tilted ellipses: for z = 0 the cloud rises to the right, for z = 1 it falls to the right"><g class="ln"><path d="M30 95H210M120 15V175M310 95H490M400 15V175"/><ellipse class="hot" cx="120" cy="95" rx="78" ry="30" transform="rotate(-45 120 95)"/><ellipse class="hot" cx="400" cy="95" rx="78" ry="30" transform="rotate(45 400 95)"/></g><text x="14" y="30">z = 0: +ρ</text><text x="294" y="30">z = 1: −ρ</text></svg>
+<p>The picture is for ρ &gt; 0.</p>
+<div class="ask" data-choice><p>ρ = 0.5 and the point is (1, 1.5). Which z is more likely?</p><ul><li data-right data-why="Correct. Both numbers are positive, so they move together.">z = 0</li><li data-why="With −ρ, the two numbers tend to have opposite signs.">z = 1</li><li data-why="That holds only when u · v = 0.">Both equally</li></ul></div>
+<h2>Part a: the densities</h2>
+<p>Use the density from session 5 with α = 1 and β = ρ, then β = −ρ:</p>
+<div class="eq">p(x | ρ, z = 0) = <span class="frac"><span>1</span><span>2π √(1 − ρ²)</span></span> exp( −<span class="frac"><span>u² − 2ρuv + v²</span><span>2(1 − ρ²)</span></span> )<br>p(x | ρ, z = 1) = <span class="frac"><span>1</span><span>2π √(1 − ρ²)</span></span> exp( −<span class="frac"><span>u² + 2ρuv + v²</span><span>2(1 − ρ²)</span></span> )</div>
+<div class="ask" data-num="0.64" data-tol="0.001" data-hint="0.6² = 0.36."><p>For ρ = 0.6, the number 1 − ρ² is ?</p><template><p>1 − 0.36 = 0.64</p></template></div>
+<h2>Part b: the responsibilities</h2>
+<p>Bayes, with both priors 1/2. The priors and the front factors are equal, so they cancel. So do u² and v². Only the ρuv terms are left:</p>
+<div class="eq">r⁰ = <span class="frac"><span>p(x | ρ, 0)</span><span>p(x | ρ, 0) + p(x | ρ, 1)</span></span> = <span class="frac"><span>1</span><span>1 + exp( −<span class="frac"><span>2ρuv</span><span>1 − ρ²</span></span> )</span></span>, &nbsp;&nbsp; r¹ = 1 − r⁰</div>
+<p>In the exam, writing the first fraction with the two densities is already an answer. The short form saves time later.</p>
+<p>A calculator is fine for these:</p>
+<div class="ask" data-num="2" data-tol="0.01" data-hint="2 × 0.5 × 1.5 on top, 0.75 below."><p>ρ = 0.5 and x = (1, 1.5). First: 2ρuv / (1 − ρ²) = ?</p><template><p>1.5 / 0.75 = 2</p></template></div>
+<div class="ask" data-num="0.8808" data-tol="0.004" data-hint="e⁻² ≈ 0.135."><p>So r⁰ = 1 / (1 + e<sup>−2</sup>) = ?</p><template><p>1 / 1.135 ≈ 0.881</p></template></div>
+<div class="ask" data-num="0.065" data-tol="0.003" data-hint="2ρuv = −2, so the exponent −2ρuv/(1 − ρ²) is +2.667. e to that power is about 14.4." data-ok="Opposite signs point to z = 1."><p>ρ = 0.5 and x = (−1, 2). r⁰ = ?</p><template><p>1 / (1 + 14.4) ≈ 0.065</p></template></div>
+<div class="ask" data-choice><p>What is r⁰ for the point (0, 3)?</p><ul><li data-why="That would mean being certain.">1</li><li data-why="That would mean being certain of z = 1.">0</li><li data-right data-why="Correct. u · v = 0, so the point says nothing about the sign.">1/2</li></ul></div>
+<div class="ask" data-self><p>On paper: write parts a and b in letters.</p><template><p>Two densities that differ only in the sign of 2ρuv, then r⁰ = 1 / (1 + exp(−2ρuv/(1 − ρ²))) and r¹ = 1 − r⁰.</p></template></div>
+<p class="src">The paper says “Given μ” in the E-step and “estimate μ” in the M-step. This model has no unknown μ. It means ρ.</p>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> two Gaussians and a hidden z.</li><li><b>You write</b> both densities, then Bayes with the priors 1/2. You may stop there: that is a complete answer to part b.</li><li><b>You check:</b> for uv &gt; 0 and ρ &gt; 0, r⁰ is above 1/2.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">Lecture 7, slides 23 to 27</span>, EM for Gaussian mixtures.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-8";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

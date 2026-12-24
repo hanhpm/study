@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6l+JsF6W7M0Fy/pDSOl3d0C0Ukp+bp0TerqZN79JQaI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 9: The M-step for ρ</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 9 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>The M-step for ρ</h1>
+<p class="lead">You will finish Problem 2 of paper A. This is the longest derivation in either paper, so take it one line at a time.</p>
+<h2>Maths first: slope of a fraction</h2>
+<p>For a fraction N / w, both parts may change with ρ. The rule for its slope, where ′ means “slope of”:</p><div class="eq">( <span class="frac"><span>N</span><span>w</span></span> )′ = <span class="frac"><span>N′ w − N w′</span><span>w²</span></span></div><p>Today w = 1 − ρ². The slope of ρ² is 2ρ, so <b>w′ = −2ρ</b>.</p>
+<div class="ask" data-num="-1" data-tol="0.001" data-hint="Keep the minus sign."><p>ρ = 0.5. Then w′ = −2ρ = ?</p><template><p>−2 × 0.5 = −1</p></template></div>
+<h2>Newton: slide down the tangent</h2>
+<p>You look for the place where a curve g crosses 0. Stand somewhere, look at the height g and the slope g′, and follow the straight line down to 0:</p><div class="eq">new place = old place − <span class="frac"><span>height</span><span>slope</span></span></div>
+<div class="ask" data-num="1.75" data-tol="0.001" data-hint="2 − 1/4."><p>You stand at 2. The height is 1 and the slope is 4. The new place = ?</p><template><p>2 − 0.25 = 1.75</p></template></div>
+<h2>Part c: the log-likelihood</h2>
+<p>As with the coins, weight each log-density with its responsibility. Both contain u² + v² and the same front factor, and r⁰ + r¹ = 1. The mixed term gets weight r⁰ with a plus and r¹ with a minus. Write two averages:</p>
+<div class="eq">S = <span class="frac"><span>1</span><span>n</span></span> Σ (u<sub>i</sub>² + v<sub>i</sub>²), &nbsp;&nbsp; T = <span class="frac"><span>1</span><span>n</span></span> Σ (r<sub>i</sub>⁰ − r<sub>i</sub>¹) u<sub>i</sub> v<sub>i</sub></div>
+<div class="eq">ℓ(ρ) = const − <span class="frac"><span>n</span><span>2</span></span> log(1 − ρ²) − n <span class="frac"><span>S − 2ρT</span><span>2(1 − ρ²)</span></span></div>
+<p>Two points: (1, 1) with r⁰ = 0.9, and (1, −1) with r⁰ = 0.2.</p>
+<div class="ask" data-num="2" data-tol="0.01" data-hint="Each point gives 1 + 1 = 2. Take the average."><p>S = ?</p><template><p>(2 + 2) / 2 = 2</p></template></div>
+<div class="ask" data-num="0.7" data-tol="0.002" data-hint="Point 1: (0.9 − 0.1) × 1. Point 2: (0.2 − 0.8) × (−1). Then the average."><p>T = ?</p><template><p>(0.8 + 0.6) / 2 = 0.7</p></template></div>
+<h2>Part d: maximise</h2>
+<p>Write w = 1 − ρ² and N = S − 2ρT, and leave out the factor n. Take the slope of each piece:</p>
+<table><tr><th>Piece</th><th>Its slope</th></tr><tr><td>−½ log w</td><td>ρ / w</td></tr><tr><td>−N / (2w)</td><td>(T w − ρ N) / w²</td></tr></table>
+<p>The first uses w′ = −2ρ. The second is the fraction rule with N′ = −2T. Add them, set the sum to 0 and multiply by w²:</p>
+<div class="eq">ρ w + T w − ρ N = 0</div>
+<p>Now put w and N back in and collect:</p>
+<div class="eq">ρ(1 − ρ²) + T(1 + ρ²) − Sρ = 0<br>⟺ &nbsp; g(ρ) = ρ³ − Tρ² + (S − 1)ρ − T = 0</div>
+<p>This is a cubic. It has a root in (−1, 1), because g(−1) = −(S + 2T) and g(1) = S − 2T, and |2uv| ≤ u² + v² keeps the first below 0 and the second above 0.</p>
+<div class="ask" data-num="0.7" data-tol="0.001" data-hint="ρ² + 1 is never zero."><p>With S = 2 the cubic factors: (ρ − T)(ρ² + 1) = 0. For T = 0.7, ρ̂ = ?</p><template><p>ρ = T = 0.7</p></template></div>
+<p>For other values of S, solve it with Newton’s method:</p>
+<div class="eq">ρ ← ρ − <span class="frac"><span>ρ³ − Tρ² + (S − 1)ρ − T</span><span>3ρ² − 2Tρ + S − 1</span></span></div>
+<div class="ask" data-num="0.6087" data-tol="0.002" data-hint="g(0.5) = 0.125 − 0.15 + 0.5 − 0.6. The bottom is 0.75 − 0.6 + 1." data-ok="The true root is 0.6."><p>One step with S = 2, T = 0.6, from ρ = 0.5. The next ρ = ?</p><template><p>0.5 − (−0.125 / 1.15) ≈ 0.609</p></template></div>
+<h2>Combination: pseudocode</h2>
+<pre>input: points (u_i, v_i), i = 1..n, tolerance ε
+S = (1/n) Σ (u_i² + v_i²)
+start with ρ in (-1, 1), ρ ≠ 0
+repeat
+    E-step: r_i = 1 / (1 + exp(-2 ρ u_i v_i / (1 - ρ²)))   for each i
+    M-step: T = (1/n) Σ (2 r_i - 1) u_i v_i
+            new ρ = root of ρ³ - Tρ² + (S-1)ρ - T in (-1, 1), by Newton
+until |new ρ - ρ| < ε
+return ρ</pre>
+<div class="ask" data-choice><p>Why must you not start at ρ = 0?</p><ul><li data-why="1 − 0² = 1, so it is fine.">The density is undefined there</li><li data-right data-why="Correct. Then ρ = 0 solves the cubic and nothing ever moves.">Every r is 1/2, so T = 0</li><li data-why="The bottom is S − 1, which is usually not zero.">Newton divides by zero there</li></ul></div>
+<p>One more remark that shows understanding: with a fair hidden coin, ρ and −ρ describe the same mixture. The sign you get depends on where you start.</p>
+<div class="ask" data-self><p>On paper: write S, T, ℓ(ρ) and the cubic without looking.</p><template><p>Compare with the formulas on the screens before. If you can only remember ℓ(ρ), the cubic follows from ℓ′(ρ) = 0.</p></template></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “maximise over ρ” and a cubic that will not simplify.</li><li><b>You write</b> ℓ(ρ) with S and T, then ℓ′ = 0, then the cubic, then one line: “solve with Newton”. No one expects a closed formula.</li><li><b>You check:</b> ρ lies between −1 and 1.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">Lecture 7, slide 33</span>, the general EM rule that both papers follow.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-9";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1u/ySaychRRUmkAsmIOlOwdTOYaG4fCdpigwtxS1/9E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 7: Halfway check</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 7 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>Halfway check</h1>
+<p class="lead">No new material today. Remembering without help is what makes it stay. Take a blank page, no notes.</p>
+
+<p>Do each problem first. Open the solution only after you have written something, even if it is not finished.</p>
+<h2>1. The network</h2><div class="ask" data-self><p><span title="This file is only on your own computer">past paper A</span>, Problem 1. Aim for 15 minutes.</p><template><p>P(g | a) = 0.41, P(g | b) = 0.45, P(g | c) = 0.44. The starts are equal, so compare these three: <b>X₁ = b</b>, with probability 0.45 / 1.30 ≈ 0.346. X₄ is not observed, so it drops out.</p></template></div>
+<h2>2. The two coins</h2><div class="ask" data-self><p><span title="This file is only on your own computer">past paper B</span>, Problem 2, and <span title="This file is only on your own computer">its second page</span>. Aim for 30 minutes.</p><template><p><b>1a.</b> a₁ = λ₀, a<sub>t</sub> = λa<sub>t−1</sub> + (1 − λ)(1 − a<sub>t−1</sub>). <b>1b.</b> p<sub>X</sub> and p<sub>Y</sub>.</p><p><b>2.</b> r<sub>t</sub>(X) = a<sub>t</sub> p<sub>X</sub><sup>O<sub>t</sub></sup>(1 − p<sub>X</sub>)<sup>1−O<sub>t</sub></sup> / (that + (1 − a<sub>t</sub>) p<sub>Y</sub><sup>O<sub>t</sub></sup>(1 − p<sub>Y</sub>)<sup>1−O<sub>t</sub></sup>); r<sub>t</sub>(Y) = 1 − r<sub>t</sub>(X).</p><p><b>3.</b> L = P(C₁) ∏P(C<sub>t</sub> | C<sub>t−1</sub>) ∏P(O<sub>t</sub> | C<sub>t</sub>). ℓ = const + Σ r<sub>t</sub>(X)[O<sub>t</sub> log p<sub>X</sub> + (1 − O<sub>t</sub>) log(1 − p<sub>X</sub>)] + the same for Y. <span class="hat">p̂</span><sub>X</sub> = Σ r<sub>t</sub>(X)O<sub>t</sub> / Σ r<sub>t</sub>(X); the same for Y.</p><p><b>4.</b> Start values, E-step, M-step, repeat until the change is small. <a href="0004-em-for-the-coins.html">Session 4</a> has the pseudocode.</p></template></div>
+<h2>3. The Gaussian pair</h2><div class="ask" data-self><p><span title="This file is only on your own computer">past paper B</span>, Problem 1. Too tired? Do only part a and stop there.</p><template><p><b>a.</b> X | Y = 1 ∼ N(β/α, (α² − β²)/α).</p><p><b>b.</b> L = (2π)<sup>−n</sup>(α² − β²)<sup>−n/2</sup> exp(−[α Σ(x² + y²) − 2β Σxy] / [2(α² − β²)]).</p><p><b>c.</b> α̂ = Σ(x² + y²)/(2n), β̂ = Σxy/n, using s = α + β and d = α − β. Working: <a href="0006-fitting-the-gaussian.html">session 6</a>.</p></template></div>
+
+<div class="end">
+<p><b>Next:</b> nothing new. If one problem did not work, repeat its session tomorrow before going on.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-7";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lgDmF/qbUzbNhiWFCx3QIX0lS4Mlb9Onk4XhDeeoNb4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 11: The computer part</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 11 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>The computer part</h1>
+<p class="lead">Paper A ends with 30 minutes on a computer. You choose one of two problems. Both programs are short, because you already did the maths.</p>
+<h2>Warm up: lists in Python</h2>
+<p>Counting starts at 0. In the list f, g, h, the letter <b>g has index 1</b>.</p>
+<p>With numpy, a calculation runs on the whole list at once: <code>np.array([2, 4]) * 10</code> gives 20 and 40.</p>
+<div class="ask" data-num="0.2" data-tol="0.001" data-hint="top.sum() is 10."><p>top = np.array([2, 3, 5]). What is the first number of top / top.sum()?</p><template><p>2 / 10 = 0.2. Dividing by the sum turns tops into probabilities.</p></template></div>
+<h2>4a: the network</h2>
+<p>Solve Problem 1 for any tables, then use p(x₁) = (1/2, 1/4, 1/4). Try it yourself first, 10 minutes. The core is one line: start × P(g | start), then divide by the sum.</p>
+<div class="ask" data-num="0.4795" data-tol="0.003" data-hint="P(g | start) is 0.41, 0.45, 0.44. Multiply by 1/2, 1/4, 1/4."><p>Run your program. P(X₁ = a | X₃ = g) = ?</p><template><p>0.205 / 0.4275 ≈ 0.480. You did this by hand in session 1.</p></template></div>
+<details><summary>Show a program for 4a</summary><pre>import numpy as np
+
+p1  = np.array([1/2, 1/4, 1/4])                      # p(x1) for a, b, c
+p21 = np.array([[.9, .1], [.5, .5], [.6, .4]])       # p(x2 | x1)
+p32 = np.array([[.4, .4, .2], [.2, .5, .3]])         # p(x3 | x2)
+
+def posterior(p1, p21, p32, x3):
+    top = p1 * (p21 @ p32[:, x3])   # start * P(x3 | x1)
+    return top / top.sum()
+
+post = posterior(p1, p21, p32, x3=1)                 # g is column 1
+print(post, "abc"[post.argmax()])</pre></details>
+<div class="ask" data-choice><p>In that program, what does p21 @ p32[:, x3] compute?</p><ul><li data-right data-why="Correct. It adds over x₂, once for each row of p21.">P(X₃ = g | X₁) for each X₁</li><li data-why="That comes after multiplying by p1 and dividing by the sum.">P(X₁ | X₃ = g) for each X₁</li><li data-why="That is the table p21 itself.">P(X₂ | X₁) for each value X₁</li></ul></div>
+<h2>4b: EM on ten points</h2>
+<p>Turn the pseudocode from session 9 into code and stop when ρ changes by less than 0.01. Again, 15 minutes on your own first.</p>
+<div class="ask" data-num="0.9028" data-tol="0.006" data-hint="Expected S = 4.693. If your ρ stays at 0, you started at 0."><p>Start at ρ = 0.5. Your program returns ρ ≈ ?</p><template><p>About 0.90. Starting from a negative ρ gives −0.90, the same mixture.</p></template></div>
+<details><summary>Show a program for 4b</summary><pre>import numpy as np
+
+X = np.array([(0.1, 0.1), (0.2, -0.1), (-0.3, 0.5), (0.2, 0.4), (1, 1.2),
+              (-2, 2.3), (-1, 2), (2.5, 2.2), (-3, 2.5), (1, 1.5)])
+uv = X[:, 0] * X[:, 1]
+S = (X ** 2).sum() / len(X)
+
+rho = 0.5
+while True:
+    r = 1 / (1 + np.exp(-2 * rho * uv / (1 - rho ** 2)))   # E-step
+    T = ((2 * r - 1) * uv).mean()                          # M-step
+    new = rho
+    for _ in range(50):                                    # Newton
+        g = new ** 3 - T * new ** 2 + (S - 1) * new - T
+        new -= g / (3 * new ** 2 - 2 * T * new + S - 1)
+    if abs(new - rho) &lt; 0.01:
+        break
+    rho = new
+print(round(new, 3))</pre></details>
+<div class="ask" data-choice><p>In the exam, which one would you choose?</p><ul><li data-why="Both give 5 points. 4a is far shorter and easy to check by hand.">4b, because it looks more advanced</li><li data-right data-why="Correct. The points are the same, and 4a can be checked with your answer to Problem 1.">4a, unless 4b is already working</li></ul></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “write a program” and a free choice between two problems.</li><li><b>You write</b> first the plan as comments in plain English, then the code. A clear plan can still show the examiner what you know.</li><li><b>You check:</b> run it on the case you solved by hand.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">past paper A</span>, second page. Write 4a once more tomorrow from memory. It takes 5 minutes.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-11";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aCzc4p34dd1kb8akDOrkwBlrD57azhLU7W6aATKyCTI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 3: Likelihood: which value fits best</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 3 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>Likelihood: which value fits best</h1>
+<p class="lead">Maximum likelihood is in both past papers. You will learn one recipe and use it three times.</p>
+<h2>Maths first: Σ means “add them all”</h2>
+<p>Σ (“sigma”) is an order: add. With data x = 2, 0, 3, Σx = 2 + 0 + 3 = 5. The letter n is how many numbers there are, here 3.</p>
+<div class="ask" data-num="3.3333" data-tol="0.01" data-hint="Add the three numbers, then divide by 3."><p>Data: 1, 4, 5. Σx / n = ?</p><template><p>10 / 3 ≈ 3.33. It is the ordinary average.</p></template></div>
+<h2>The logarithm makes life easier</h2>
+<p>You need two facts, no more:</p><ul><li>× becomes +: &nbsp;log(a × b) = log a + log b</li><li>a power comes down to the front: &nbsp;log(a⁷) = 7 × log a</li></ul>
+<p>Long products are hard. Sums are easy. That is the only reason we take a log.</p>
+<div class="ask" data-choice><p>log(p³ × q²) = ?</p><ul><li data-right data-why="Correct. The product became a sum, and both powers came down.">3 log p + 2 log q</li><li data-why="Do not multiply the powers. Each one stays with its own letter.">6 log p + log q</li><li data-why="× must turn into +.">3 log p × 2 log q</li></ul></div>
+<h2>The derivative is a slope</h2>
+<p>Walk along a hill. Going up, the slope is positive. Going down, it is negative. <b>At the top, the slope is 0.</b> So to find the top, set the slope to 0.</p>
+<svg viewBox="0 0 420 150" role="img" aria-label="A hill. The slope is positive on the left, zero at the top and negative on the right"><path class="ln hot" d="M30 135 Q210 -75 390 135"/><path class="ln" d="M150 30H270M50 118L95 66M325 66L370 118"/><text x="150" y="20">slope 0: the top</text><text x="4" y="80">slope +</text><text x="362" y="80">slope −</text></svg>
+<p>The slope of <b>k × log p</b> is <b>k / p</b>. The slope of <b>c × p</b> is just <b>c</b>. A number alone has slope 0.</p>
+<div class="ask" data-num="3" data-tol="0.001" data-hint="Set 6 − 2θ = 0."><p>A hill has slope 6 − 2θ. Where is its top? θ = ?</p><template><p>2θ = 6, so θ = 3</p></template></div>
+<h2>Solving with fractions</h2>
+<p>To solve 7/p = 3/(1 − p), multiply crosswise:</p><div class="eq">7 × (1 − p) = 3 × p<br>7 − 7p = 3p<br>7 = 10p<br>p = 0.7</div>
+<div class="ask" data-num="0.75" data-tol="0.001" data-hint="Crosswise: 3(1 − p) = p. Bring all the p to one side."><p>Your turn: 3/p = 1/(1 − p). p = ?</p><template><p>3 − 3p = p, so 3 = 4p and p = 0.75</p></template></div>
+<h2>The idea</h2>
+<p>A coin gives 7 heads in 10 tosses. You do not know p, its chance of a head. If p were 0.5, that data would have probability proportional to 0.5⁷ × 0.5³ ≈ 0.00098. If p were 0.7, it would be 0.7⁷ × 0.3³ ≈ 0.0022. So 0.7 explains the data better.</p>
+<svg viewBox="0 0 600 205" role="img" aria-label="The likelihood curve for 7 heads in 10 tosses rises to a peak at p = 0.7"><path class="ln" d="M40 170H560"/><path class="ln hot" d="M40.0 170.0 L45.2 170.0 L50.4 170.0 L55.6 170.0 L60.8 170.0 L66.0 170.0 L71.2 170.0 L76.4 170.0 L81.6 170.0 L86.8 170.0 L92.0 170.0 L97.2 170.0 L102.4 170.0 L107.6 170.0 L112.8 170.0 L118.0 169.9 L123.2 169.9 L128.4 169.9 L133.6 169.8 L138.8 169.7 L144.0 169.6 L149.2 169.4 L154.4 169.3 L159.6 169.0 L164.8 168.7 L170.0 168.4 L175.2 168.0 L180.4 167.4 L185.6 166.8 L190.8 166.1 L196.0 165.3 L201.2 164.3 L206.4 163.2 L211.6 161.9 L216.8 160.5 L222.0 158.9 L227.2 157.1 L232.4 155.1 L237.6 152.8 L242.8 150.4 L248.0 147.7 L253.2 144.8 L258.4 141.7 L263.6 138.3 L268.8 134.7 L274.0 130.9 L279.2 126.8 L284.4 122.5 L289.6 118.0 L294.8 113.4 L300.0 108.5 L305.2 103.5 L310.4 98.4 L315.6 93.2 L320.8 87.9 L326.0 82.7 L331.2 77.4 L336.4 72.1 L341.6 67.0 L346.8 62.0 L352.0 57.2 L357.2 52.6 L362.4 48.3 L367.6 44.4 L372.8 40.8 L378.0 37.7 L383.2 35.0 L388.4 32.9 L393.6 31.3 L398.8 30.3 L404.0 30.0 L409.2 30.3 L414.4 31.4 L419.6 33.1 L424.8 35.5 L430.0 38.7 L435.2 42.5 L440.4 47.1 L445.6 52.2 L450.8 58.0 L456.0 64.4 L461.2 71.2 L466.4 78.5 L471.6 86.1 L476.8 93.9 L482.0 101.9 L487.2 109.9 L492.4 117.8 L497.6 125.5 L502.8 132.9 L508.0 139.9 L513.2 146.3 L518.4 152.0 L523.6 157.0 L528.8 161.2 L534.0 164.5 L539.2 167.0 L544.4 168.6 L549.6 169.6 L554.8 169.9 L560.0 170.0"/><path class="ln" stroke-dasharray="4 4" d="M404 30V170"/><text x="36" y="192">0</text><text x="382" y="192">p = 0.7</text><text x="555" y="192">1</text><text x="55" y="50">L(p) = p⁷ (1 − p)³</text></svg>
+<p>The <b>likelihood</b> L is the probability of your data, seen as a function of the unknown. The <b>maximum likelihood estimator</b> (MLE) is the top of the curve.</p>
+<p>For continuous data, use the <b>density</b> f(x), the height of the curve at x, in place of a probability. For independent data, multiply:</p>
+<div class="eq">L(θ) = f<sub>θ</sub>(x₁) × f<sub>θ</sub>(x₂) × … × f<sub>θ</sub>(x<sub>n</sub>)</div>
+<h2>The recipe</h2>
+<ol><li>Write L(θ), the product.</li><li>Take the log: ℓ(θ) = log L(θ). Products become sums, powers come down.</li><li>Differentiate and set ℓ′(θ) = 0.</li><li>Solve for θ.</li></ol>
+<div class="ask" data-choice><p>Why may you maximise log L in place of L?</p><ul><li data-why="It changes the height, but the reason is where the top sits.">The log makes L bigger</li><li data-right data-why="Correct. The log always increases, so the highest point stays the highest point.">The log keeps the top at the same θ</li><li data-why="It is another function, with the same position of the top.">The log is the same function as L</li></ul></div>
+<p>You need only these: log(ab) = log a + log b, &nbsp; log(a<sup>k</sup>) = k log a, &nbsp; (log p)′ = 1/p, &nbsp; (log(1 − p))′ = −1/(1 − p).</p>
+<h2>First use: a coin</h2>
+<p>k heads in n tosses:</p>
+<div class="eq">L = p<sup>k</sup>(1 − p)<sup>n−k</sup><br>ℓ = k log p + (n − k) log(1 − p)<br>ℓ′ = <span class="frac"><span>k</span><span>p</span></span> − <span class="frac"><span>n − k</span><span>1 − p</span></span> = 0 &nbsp;⟹&nbsp; k(1 − p) = (n − k)p &nbsp;⟹&nbsp; <span class="hat">p̂</span> = <span class="frac"><span>k</span><span>n</span></span></div>
+<div class="ask" data-num="0.25" data-tol="0.004" data-hint="It is the fraction of heads."><p>3 heads in 12 tosses. The MLE of p = ?</p><template><p><span class="hat">p̂</span> = 3/12 = 0.25</p></template></div>
+<h2>Second use: Poisson</h2>
+<p>For counts, P(x) = e<sup>−θ</sup> θ<sup>x</sup> / x!. Take logs and add over the data.</p>
+<div class="ask" data-choice><p>Which is ℓ(θ), leaving out the part without θ?</p><ul><li data-right data-why="Correct. Each count gives −θ + x log θ.">−nθ + (Σx) log θ</li><li data-why="Every one of the n counts brings its own −θ.">−θ + (Σx) log θ</li><li data-why="The power of θ is x, so the counts must appear.">−nθ + n log θ</li></ul></div>
+<p>Then ℓ′ = −n + (Σx)/θ = 0, so θ̂ = Σx / n, the average.</p>
+<div class="ask" data-num="2" data-tol="0.004" data-hint="Take the average."><p>Counts: 2, 0, 3, 1, 4. The MLE of θ = ?</p><template><p>(2 + 0 + 3 + 1 + 4) / 5 = 2</p></template></div>
+<h2>Third use: normal</h2>
+<p>From <span title="This file is only on your own computer">Lecture 7, slides 12 and 13</span>, with unknown mean μ and variance σ²:</p>
+<div class="eq">ℓ = −<span class="frac"><span>n</span><span>2</span></span> log(2π) − <span class="frac"><span>n</span><span>2</span></span> log σ² − <span class="frac"><span>Σ(x<sub>i</sub> − μ)²</span><span>2σ²</span></span> &nbsp;⟹&nbsp; μ̂ = x̄, &nbsp; σ̂² = <span class="frac"><span>Σ(x<sub>i</sub> − x̄)²</span><span>n</span></span></div>
+<div class="ask" data-num="5" data-tol="0.01" data-hint="The mean is 5. Square the four distances, add them, divide by n = 4." data-ok="Dividing by n, not n − 1, is what maximum likelihood gives."><p>Data: 2, 4, 6, 8. The MLE of σ² = ?</p><template><p>(9 + 1 + 1 + 9) / 4 = 5</p></template></div>
+<div class="ask" data-self><p>On paper: derive <span class="hat">p̂</span> for the coin, from L to the answer, without looking.</p><template><p>L = p<sup>k</sup>(1 − p)<sup>n−k</sup>; ℓ = k log p + (n − k) log(1 − p); k/p = (n − k)/(1 − p); <span class="hat">p̂</span> = k/n.</p></template></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “find the maximum likelihood estimator”.</li><li><b>You write</b> four lines: L, ℓ = log L, ℓ′ = 0, answer. Each line earns marks, even if the next one fails.</li><li><b>You check:</b> does the answer make sense? For a coin it must be a share of heads.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">Lecture 5, slides 7 and 8</span>. More practice: <span title="This file is only on your own computer">MIT class 10 problems</span> (<span title="This file is only on your own computer">solutions</span>).</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-3";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

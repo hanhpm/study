@@ -1,0 +1,1 @@
+window.READING = []; window.LISTENING = [];

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QvDOnXQj75QGovAq/5llBrf6AhmzxMnkT68EpOzO2Dc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 5: Two numbers that move together</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 5 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>Two numbers that move together</h1>
+<p class="lead">You will find the distribution of X once Y is known. That is Problem 1a of paper B.</p>
+<h2>Maths first: variance</h2>
+<p>Variance says how spread out numbers are: the <b>average squared distance from the mean</b>.</p>
+<p>Data 2 and 8: the mean is 5, the distances are 3 and 3, the squares 9 and 9. The variance is 9.</p>
+<div class="ask" data-num="1" data-tol="0.001" data-hint="The mean is 2. Each number is 1 away. Square, then average."><p>Data 1 and 3. The variance is ?</p><template><p>(1 + 1) / 2 = 1</p></template></div>
+<h2>A matrix is a table of numbers</h2>
+<p>For a 2 × 2 table, the <b>determinant</b> (det) is one number: multiply down the diagonal, then subtract the product of the other two.</p><div class="eq">det <span class="mx"><span>3</span><span>1</span><span>1</span><span>3</span></span> = 3 × 3 − 1 × 1 = 8</div><p>The inverse Σ⁻¹ is a second table that undoes the first. You will be given its formula.</p>
+<div class="ask" data-num="21" data-tol="0.01" data-hint="5 × 5 − 2 × 2."><p>det <span class="mx"><span>5</span><span>2</span><span>2</span><span>5</span></span> = ?</p><template><p>25 − 4 = 21</p></template></div>
+<h2>Spot the mean inside a square</h2>
+<p>(x − 3)² = x² − <b>6</b>x + 9. The mean 3 is <b>half of the 6</b>. So when you see x² − 6x, you know the bell curve is centred at 3.</p>
+<div class="ask" data-num="5" data-tol="0.001" data-hint="Take half of the number in front of x."><p>You see x² − 10x + (something). The centre is ?</p><template><p>x² − 10x + 25 = (x − 5)²</p></template></div>
+<h2>Reading the matrix</h2>
+<p>(X, Y) follows a two-dimensional Gaussian with mean zero and</p>
+<div class="eq">Σ = <span class="mx"><span>α</span><span>β</span><span>β</span><span>α</span></span></div>
+<p>The diagonal holds the variances: both are α. The other place holds the <b>covariance</b> β, which says how X and Y move together. Positive: they rise together. Zero: for a Gaussian, they are independent.</p>
+<div class="ask" data-num="0.5" data-tol="0.004" data-hint="√(4 × 4) = 4."><p>The correlation is β divided by √(α · α). With α = 4 and β = 2, it is ?</p><template><p>2 / 4 = 0.5</p></template></div>
+<h2>The density</h2>
+<p>From <span title="This file is only on your own computer">Lecture 7, slide 8</span>, for two dimensions and mean zero:</p>
+<div class="eq">f(x, y) = <span class="frac"><span>1</span><span>2π √det Σ</span></span> exp( −½ (x, y) Σ⁻¹ (x, y)ᵀ )</div>
+<p>For our matrix, det Σ = α² − β² and Σ⁻¹ = <span class="frac"><span>1</span><span>α² − β²</span></span> <span class="mx"><span>α</span><span>−β</span><span>−β</span><span>α</span></span>. So:</p>
+<div class="eq">f(x, y) = <span class="frac"><span>1</span><span>2π √(α² − β²)</span></span> exp( −<span class="frac"><span>α x² − 2β x y + α y²</span><span>2(α² − β²)</span></span> )</div>
+<div class="ask" data-num="12" data-tol="0.01" data-hint="α² − β²."><p>With α = 4 and β = 2, det Σ = ?</p><template><p>16 − 4 = 12</p></template></div>
+<div class="ask" data-choice><p>Which pair cannot be a covariance matrix of this form?</p><ul><li data-why="3² − 2² is positive, so this is fine.">α = 3, β = −2</li><li data-right data-why="Correct. α² − β² would be negative. We need α &gt; |β|.">α = 2, β = 3</li><li data-why="That is two independent standard normals.">α = 1, β = 0</li></ul></div>
+<h2>Fix Y = 1</h2>
+<p>Put y = 1 and keep only what contains x. The rest is a constant.</p>
+<div class="eq">−<span class="frac"><span>α x² − 2β x</span><span>2(α² − β²)</span></span> = −<span class="frac"><span>x² − 2(β/α) x</span><span>2 (α² − β²)/α</span></span></div>
+<p>Compare with a normal density, whose exponent is −(x² − 2mx + …) / (2v). Read off the mean m and the variance v:</p>
+<div class="eq">X | Y = 1 &nbsp;∼&nbsp; N( <span class="frac"><span>β</span><span>α</span></span>, &nbsp;<span class="frac"><span>α² − β²</span><span>α</span></span> )</div>
+<div class="ask" data-num="0.5" data-tol="0.004" data-hint="β / α."><p>α = 4, β = 2. The mean of X given Y = 1 is ?</p><template><p>2 / 4 = 0.5</p></template></div>
+<div class="ask" data-num="3" data-tol="0.01" data-hint="(α² − β²) / α." data-ok="Knowing Y made X less uncertain: from 4 down to 3."><p>And its variance is ?</p><template><p>(16 − 4) / 4 = 3</p></template></div>
+<div class="ask" data-choice><p>If β = 0, what does Y = 1 tell you about X?</p><ul><li data-why="With no covariance, Y says nothing about X.">X must be close to 1</li><li data-why="X keeps its full variance α, so it need not be close.">X must be close to 0</li><li data-right data-why="Correct. Put β = 0 in the formula.">Nothing: X stays N(0, α)</li></ul></div>
+<h2>Without help</h2>
+<div class="ask" data-num="-0.6" data-tol="0.001" data-hint="β / α. Keep the sign."><p>α = 5, β = −3. The mean of X given Y = 1 is ?</p><template><p>−3 / 5 = −0.6</p></template></div>
+<div class="ask" data-num="3.2" data-tol="0.01" data-hint="(25 − 9) / 5."><p>And the variance is ?</p><template><p>16 / 5 = 3.2</p></template></div>
+<div class="ask" data-self><p>On paper: derive the answer to 1a in letters, starting from the density.</p><template><p>Set y = 1, collect x² and x: −[x² − 2(β/α)x] / [2(α² − β²)/α]. So the mean is β/α and the variance is (α² − β²)/α = α − β²/α.</p></template></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “distribution of X given Y = 1” for a Gaussian pair.</li><li><b>You write</b> put y = 1, keep the x terms, read off mean and variance, and write N(mean, variance).</li><li><b>You check:</b> the new variance is never larger than α.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">Lecture 3b, slide 19</span> shows what different covariance matrices look like.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-5";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

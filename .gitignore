@@ -1,0 +1,34 @@
+# Everything is ignored. Only the website, its tools and the README go to GitHub,
+# so a new book or note in this folder can never be published by accident.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/docs/
+!/tools/
+
+# Second lock: these never go public, whatever folder they are in
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.csv
+*.epub
+*.cbz
+*.zip
+*.rar
+*.7z
+*.mp4
+*.ics
+*.log
+.env*
+*.key
+*.pem
+*token*
+*secret*
+*credential*
+tien-do-*.json
+node_modules/

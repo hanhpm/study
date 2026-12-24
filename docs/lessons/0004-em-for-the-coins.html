@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-i/wyUNTddNb+rYdQh0aKCfzY9OB4iLeNda74avtTqPM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 4: EM for the coins</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 4 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>EM for the coins</h1>
+<p class="lead">You will finish Problem 2 of paper B. It joins the last two sessions.</p>
+<h2>Maths first: counting with parts</h2>
+<p>Suppose a head belongs 0.8 to coin X and 0.2 to coin Y. Then count it as 0.8 of a head for X, and 0.2 of a head for Y. Nothing is lost: 0.8 + 0.2 = 1.</p>
+<p>Two tosses. Toss 1 is a head and belongs 0.8 to X. Toss 2 is a tail and belongs 0.5 to X.</p>
+<ul><li>Heads that belong to X: 0.8</li><li>Tosses that belong to X: 0.8 + 0.5 = 1.3</li></ul>
+<div class="ask" data-num="0.6154" data-tol="0.004" data-hint="Heads that belong to X, over tosses that belong to X."><p>So the share of heads for X = ?</p><template><p>0.8 / 1.3 ≈ 0.615</p></template></div>
+<h2>Why does EM go round in circles?</h2>
+<p>If you knew the coins, you could compute p. If you knew p, you could guess the coins. You know neither.</p>
+<p>So <b>start with a guess for p</b>, guess the coins, compute a better p, and go again. Each round makes the likelihood at least as good as before.</p>
+<h2>Where we are</h2>
+<p>If you could see the coins, p<sub>X</sub> would be easy: heads from X divided by tosses of X. You cannot see them, but the E-step gave you r<sub>t</sub>(X), how much toss t belongs to X. EM repeats two steps:</p>
+<ul><li><b>E-step:</b> with the current p<sub>X</sub>, p<sub>Y</sub>, compute the responsibilities.</li><li><b>M-step:</b> with those responsibilities, compute better p<sub>X</sub>, p<sub>Y</sub>.</li></ul>
+<h2>Question 3a: the likelihood</h2>
+<p>Follow the arrows in the diagram. Every arrow gives one factor.</p>
+<div class="eq">L = P(C₁) P(C₂ | C₁) P(C₃ | C₂) × P(O₁ | C₁) P(O₂ | C₂) P(O₃ | C₃)</div>
+<p>Here P(O<sub>t</sub> | C<sub>t</sub> = X) = p<sub>X</sub><sup>O<sub>t</sub></sup>(1 − p<sub>X</sub>)<sup>1−O<sub>t</sub></sup>, and the same with Y.</p>
+<div class="ask" data-choice><p>Which factors contain p<sub>X</sub> or p<sub>Y</sub>?</p><ul><li data-why="They contain λ₀ and λ, which are known.">The selecting factors, P(C | C)</li><li data-right data-why="Correct. The selecting factors are constants for us.">The tossing factors, P(O | C)</li><li data-why="Look at what the machine needs to select a coin: only λ₀ and λ.">All six of the factors</li></ul></div>
+<h2>Question 3b: the expected log-likelihood</h2>
+<p>Take the log. “The coin was X” is unknown, so replace it by its probability r<sub>t</sub>(X):</p>
+<div class="eq">ℓ(p<sub>X</sub>, p<sub>Y</sub>) = const + Σ<sub>t</sub> r<sub>t</sub>(X) [O<sub>t</sub> log p<sub>X</sub> + (1 − O<sub>t</sub>) log(1 − p<sub>X</sub>)]<br>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;+ Σ<sub>t</sub> r<sub>t</sub>(Y) [O<sub>t</sub> log p<sub>Y</sub> + (1 − O<sub>t</sub>) log(1 − p<sub>Y</sub>)]</div>
+<p>The constant holds the selecting factors.</p>
+<h2>Question 3c: maximise</h2>
+<p>This is the coin from session 3, with weights. Differentiate in p<sub>X</sub>:</p>
+<div class="eq"><span class="frac"><span>Σ r<sub>t</sub>(X) O<sub>t</sub></span><span>p<sub>X</sub></span></span> = <span class="frac"><span>Σ r<sub>t</sub>(X)(1 − O<sub>t</sub>)</span><span>1 − p<sub>X</sub></span></span> &nbsp;⟹&nbsp; <span class="hat">p̂</span><sub>X</sub> = <span class="frac"><span>Σ<sub>t</sub> r<sub>t</sub>(X) O<sub>t</sub></span><span>Σ<sub>t</sub> r<sub>t</sub>(X)</span></span>, &nbsp; <span class="hat">p̂</span><sub>Y</sub> = <span class="frac"><span>Σ<sub>t</sub> r<sub>t</sub>(Y) O<sub>t</sub></span><span>Σ<sub>t</sub> r<sub>t</sub>(Y)</span></span></div>
+<p>In words: <b>heads that belong to X, over tosses that belong to X</b>.</p>
+<p>From session 2, with tosses 1, 0, 1:</p>
+<table><tr><th>t</th><th>O</th><th>r(X)</th><th>r(Y)</th></tr><tr><td>1</td><td>1</td><td>0.800</td><td>0.200</td></tr><tr><td>2</td><td>0</td><td>0.251</td><td>0.749</td></tr><tr><td>3</td><td>1</td><td>0.740</td><td>0.260</td></tr></table>
+<div class="ask" data-num="0.8597" data-tol="0.004" data-hint="Top: 0.800 + 0.740, the rows with a head. Bottom: all three." data-ok="It moved from 0.8 to 0.86."><p>New p<sub>X</sub> = ?</p><template><p>(0.800 + 0.740) / (0.800 + 0.251 + 0.740) = 1.540 / 1.791 ≈ 0.860</p></template></div>
+<div class="ask" data-num="0.3806" data-tol="0.004" data-hint="Same rule with the last column."><p>New p<sub>Y</sub> = ?</p><template><p>(0.200 + 0.260) / (0.200 + 0.749 + 0.260) = 0.460 / 1.209 ≈ 0.380</p></template></div>
+<div class="ask" data-num="0.6667" data-tol="0.004" data-hint="Then every toss belongs to X. How many of the three are heads?"><p>A check: suppose all three r(X) were 1. Then p<sub>X</sub> = ?</p><template><p>2/3: the plain fraction of heads.</p></template></div>
+<h2>Question 4: pseudocode</h2>
+<pre>input: O_1..O_3, λ0, λ, tolerance ε
+a_1 = λ0;  a_t = λ a_(t-1) + (1-λ)(1 - a_(t-1))   for t = 2, 3
+start with some p_X ≠ p_Y in (0, 1)
+repeat
+    E-step: for t = 1..3
+        x = a_t     * p_X^O_t * (1-p_X)^(1-O_t)
+        y = (1-a_t) * p_Y^O_t * (1-p_Y)^(1-O_t)
+        r_t = x / (x + y)
+    M-step: new p_X = Σ r_t O_t / Σ r_t
+            new p_Y = Σ (1-r_t) O_t / Σ (1-r_t)
+until both change by less than ε
+return p_X, p_Y</pre>
+<div class="ask" data-choice><p>Why is a<sub>t</sub> computed outside the loop?</p><ul><li data-right data-why="Correct. They are known and never change.">It uses only λ₀ and λ</li><li data-why="It would only repeat the same work.">It would make the loop stop</li><li data-why="Look at its formula again.">It uses only p<sub>X</sub> and p<sub>Y</sub></li></ul></div>
+<div class="ask" data-self><p>On paper: write the three lines of 3a, 3b and 3c in letters.</p><template><p>L = selecting factors × tossing factors. ℓ = const + Σ r<sub>t</sub>(X)[O<sub>t</sub> log p<sub>X</sub> + (1 − O<sub>t</sub>) log(1 − p<sub>X</sub>)] + the same for Y. <span class="hat">p̂</span><sub>X</sub> = Σ r<sub>t</sub>(X)O<sub>t</sub> / Σ r<sub>t</sub>(X), and the same for Y.</p></template></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “expected log-likelihood”, “E-step”, “M-step”, “pseudocode”.</li><li><b>You write</b> L as a product of arrows, then ℓ with r in front of each log, then <span class="hat">p̂</span> as heads over tosses.</li><li><b>You check:</b> if every r is 1, you must get the plain share of heads.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">Do and Batzoglou, the EM primer</span> in your course folder: 3 pages, also about two coins.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-4";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

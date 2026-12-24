@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XdQVCkVQtc+C+AVvWpe/ruLV/MfgyjhsO6oiF75DxBE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 14: Paper B, on the clock</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 14 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>Paper B, on the clock</h1>
+<p class="lead">Take <span title="This file is only on your own computer">past paper B</span> and <span title="This file is only on your own computer">its second page</span>. This paper allows a two-page document, so use yours. The paper is not on this website: open your own copy.</p>
+
+<p>Copy the <a href="../reference/two-page-sheet.html">two-page sheet</a> by hand first, and change whatever you like. Writing it is good revision. Paper A allowed no notes, so ask which rule applies this time.</p>
+<p>Suggested split: Problem 1, 45 minutes. Problem 2, 65 minutes. Last 10 minutes: check.</p>
+<div data-timer="120"></div>
+<h2>Mark yourself</h2>
+<div class="ask" data-self><p>Problem 1.</p><template><p><b>a.</b> X | Y = 1 ∼ N(β/α, (α² − β²)/α).</p><p><b>b.</b> L = (2π)<sup>−n</sup>(α² − β²)<sup>−n/2</sup> exp(−[α Σ(x² + y²) − 2β Σxy] / [2(α² − β²)]).</p><p><b>c.</b> α̂ = Σ(x² + y²)/(2n), β̂ = Σxy/n, using s = α + β and d = α − β. Working: <a href="0006-fitting-the-gaussian.html">session 6</a>.</p></template></div><div class="ask" data-self><p>Problem 2.</p><template><p><b>1a.</b> a₁ = λ₀, a<sub>t</sub> = λa<sub>t−1</sub> + (1 − λ)(1 − a<sub>t−1</sub>). <b>1b.</b> p<sub>X</sub> and p<sub>Y</sub>.</p><p><b>2.</b> r<sub>t</sub>(X) = a<sub>t</sub> p<sub>X</sub><sup>O<sub>t</sub></sup>(1 − p<sub>X</sub>)<sup>1−O<sub>t</sub></sup> / (that + (1 − a<sub>t</sub>) p<sub>Y</sub><sup>O<sub>t</sub></sup>(1 − p<sub>Y</sub>)<sup>1−O<sub>t</sub></sup>); r<sub>t</sub>(Y) = 1 − r<sub>t</sub>(X).</p><p><b>3.</b> L = P(C₁) ∏P(C<sub>t</sub> | C<sub>t−1</sub>) ∏P(O<sub>t</sub> | C<sub>t</sub>). ℓ = const + Σ r<sub>t</sub>(X)[O<sub>t</sub> log p<sub>X</sub> + (1 − O<sub>t</sub>) log(1 − p<sub>X</sub>)] + the same for Y. <span class="hat">p̂</span><sub>X</sub> = Σ r<sub>t</sub>(X)O<sub>t</sub> / Σ r<sub>t</sub>(X); the same for Y.</p><p><b>4.</b> Start values, E-step, M-step, repeat until the change is small. <a href="0004-em-for-the-coins.html">Session 4</a> has the pseudocode.</p></template></div>
+
+<div class="end">
+<p><b>Next:</b> nothing. Sleep well before the exam.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-14";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

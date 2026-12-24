@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bw/Lns+LhckcYQbV/KS8xJYV7jZlJ90sK/OWBa2i6jM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 1: Reasoning backwards</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 1 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/total-probability-and-bayes.html">Reference sheet</a></p>
+<h1>Reasoning backwards from what you saw</h1>
+<p class="lead">You will finish by solving a 5-point problem from a past paper. Have paper and a pen ready.</p>
+
+<p class="src">Warm up, 5 minutes: <a class="video" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=otdaJPVQIgg">Conditional Probability Explained</a>.</p>
+
+
+<h2>Maths first: chance is counting</h2>
+<p>Forget formulas for a moment. A chance of 0.3 means <b>30 out of every 100</b>.</p>
+<p>So in 200 matches with a chance of 0.3 to win, you expect 0.3 × 200 = 60 wins.</p>
+<div class="ask" data-num="50" data-tol="0.01" data-hint="0.25 is a quarter. Take a quarter of 200."><p>A chance of 0.25. Out of 200 tries, how many successes do you expect?</p><template><p>0.25 × 200 = 50</p></template></div>
+<h2>One after the other: multiply</h2>
+<p>You play 100 matches. Half are against player A, so 50 matches. Against A you win 0.3 of them: 0.3 × 50 = 15.</p>
+<p>15 out of 100 is 0.15, the same as 0.5 × 0.3. <b>A share of a share is a multiplication.</b></p>
+<div class="ask" data-num="10" data-tol="0.01" data-hint="Take 0.4 of 25."><p>Still 100 matches. 25 are against B, and you win 0.4 of those. How many wins against B?</p><template><p>0.4 × 25 = 10. As a chance: 0.25 × 0.4 = 0.10</p></template></div>
+<h2>Different ways to the same end: add</h2>
+<p>15 wins against A, 10 against B, and 12.5 on average against C. All wins together: 15 + 10 + 12.5 = 37.5 out of 100.</p>
+<p>Now look back from a win. Of those 37.5 wins, 15 were against A. That share is 15 / 37.5 = 0.4.</p>
+<p>That is the whole session: <b>multiply, add, then take a share</b>. The rest is names for these three steps.</p>
+
+<h2>One piece of notation</h2>
+<p><b>P(A | B)</b> means the probability of A <em>given that B happened</em>. The bar reads “given”. Whatever is on its right is known.</p>
+<p>Order matters. If all 5 tosses of a coin are heads, the first toss was certainly heads: P(first is heads | all heads) = 1. But P(all heads | first is heads) is only 1/16. <span class="src">(<span title="This file is only on your own computer">MIT 18.05 notes, class 3</span>, example 10)</span></p>
+
+<h2>Forwards: multiply along, add across</h2>
+<p>This example is from your <span title="This file is only on your own computer">Lecture 1b, slide 20</span>. In a tennis tournament, 50% of opponents are type A, 25% type B and 25% type C. You beat them with probability 0.3, 0.4 and 0.5. What is your chance of winning a match?</p>
+<svg viewBox="0 0 620 235" role="img" aria-label="Tree: start to A, B, C with probabilities 0.5, 0.25, 0.25, then to win with 0.3, 0.4, 0.5. Path products are 0.15, 0.10 and 0.125.">
+<path class="ln hot" d="M60 118 L230 40 M255 40 L420 40"/><path class="ln" d="M60 118 L230 118 M255 118 L420 118 M60 118 L230 196 M255 196 L420 196"/>
+<text x="10" y="123">Start</text><text x="237" y="46">A</text><text x="237" y="124">B</text><text x="237" y="202">C</text>
+<text x="118" y="66">0.5</text><text x="150" y="111">0.25</text><text x="112" y="180">0.25</text>
+<text x="322" y="32">0.3</text><text x="322" y="110">0.4</text><text x="322" y="188">0.5</text>
+<text x="430" y="46" class="hott">win: 0.150</text><text x="430" y="124">win: 0.100</text><text x="430" y="202">win: 0.125</text></svg>
+<p><b>Multiply along</b> each path: for A, 0.5 × 0.3 = 0.150. <b>Add across</b> all the paths that end in a win:</p>
+<div class="eq">P(win) = 0.150 + 0.100 + 0.125 = 0.375</div>
+<p>This is the <b>law of total probability</b>. It works because every opponent is exactly one of A, B or C.</p>
+<p class="src">Slide 20’s summary line says P(W | B) = 0.3. That is a typo: the question says 0.4, and the slide’s own answer, 0.375, needs 0.4.</p>
+
+<h2>Backwards: your path over all paths</h2>
+<p>Now you are told that you won. How likely is it that you played an A? Only the winning paths are still possible. Ask what share of them went through A:</p>
+<div class="eq">P(A | win) = <span class="frac"><span>path through A</span><span>all winning paths</span></span> = <span class="frac"><span>0.150</span><span>0.375</span></span> = 0.4</div>
+<p>This is <b>Bayes’ formula</b>. Winning made A less likely, from 0.5 down to 0.4, because A players are the hardest to beat.</p>
+
+<div class="ask" data-choice><p>You won. Which one is the chance that your opponent was a C?</p><ul>
+<li data-why="That runs forwards: the chance of winning once you know the opponent is C. Here the win is what you know.">P(win | C)</li>
+<li data-right data-why="Correct. The win is known, so it goes on the right of the bar.">P(C | win)</li>
+<li data-why="That treats the win as unknown. You know you won.">P(C, win)</li></ul></div>
+<div class="ask" data-num="0.3333" data-hint="Put the path through C on top, and all the winning paths underneath." data-ok="C rose from 0.25 to 0.333."><p>Work it out: P(C | win) = ?</p><template><p>0.125 / 0.375 = 1/3 ≈ 0.333</p></template></div>
+
+<h2>Now the exam problem</h2>
+<p class="src">From your <span title="This file is only on your own computer">past paper</span>, Problem 1 (5 points). No calculator: electronic devices were not allowed.</p>
+<svg viewBox="0 0 330 190" width="330" role="img" aria-label="Network: X1 points to X2. X2 points to X3 and to X4."><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#62605a"/></marker></defs>
+<g class="ln"><circle cx="70" cy="28" r="22"/><circle cx="165" cy="90" r="22"/><circle cx="70" cy="158" r="22"/><circle cx="260" cy="158" r="22"/><path marker-end="url(#m)" d="M89 40L145 77"/><path marker-end="url(#m)" d="M147 103L90 144"/><path marker-end="url(#m)" d="M183 103L240 144"/></g>
+<g text-anchor="middle"><text x="70" y="34">X₁</text><text x="165" y="96">X₂</text><text x="70" y="164">X₃</text><text x="260" y="164">X₄</text></g></svg>
+<p>X₁ is a, b or c, each with probability 1/3. An arrow means “influences”: X₁ sets the odds for X₂, and X₂ sets the odds for X₃ and X₄. <b>Given that X₃ = g, what is the most likely value of X₁?</b></p>
+<div class="tables">
+<table><tr><th>X₁</th><th>X₂=d</th><th>X₂=e</th></tr><tr><td>a</td><td>0.9</td><td>0.1</td></tr><tr><td>b</td><td>0.5</td><td>0.5</td></tr><tr><td>c</td><td>0.6</td><td>0.4</td></tr></table>
+<table><tr><th>X₂</th><th>X₃=f</th><th>X₃=g</th><th>X₃=h</th></tr><tr><td>d</td><td>0.4</td><td>0.4</td><td>0.2</td></tr><tr><td>e</td><td>0.2</td><td>0.5</td><td>0.3</td></tr></table>
+<table><tr><th>X₂</th><th>X₄=i</th><th>X₄=j</th></tr><tr><td>d</td><td>0.4</td><td>0.6</td></tr><tr><td>e</td><td>0.7</td><td>0.3</td></tr></table></div>
+<p>The paper prints these as bare matrices. To read one, check which way sums to 1. Here each <em>row</em> does, so each row is one “given” value.</p>
+
+<div class="ask" data-choice><p>The question never uses X₄. Why can you ignore it?</p><ul>
+<li data-why="The number of columns makes no difference. Think about what we observed.">Its table has two columns</li>
+<li data-why="X₃ sits below X₂ as well, and we do use X₃. Think about what we observed.">It sits below node two</li>
+<li data-right data-why="Correct. With X₄ unobserved, adding over i and j multiplies every path by 1.">Nobody told us its value</li></ul></div>
+
+<p><b>Step 1, forwards.</b> For each start, find the chance of reaching g. From a, there are two paths, through d and through e:</p>
+<div class="eq">P(g | a) = 0.9 × 0.4 + 0.1 × 0.5 = 0.36 + 0.05 = 0.41</div>
+<div class="ask" data-num="0.45" data-tol="0.0005" data-hint="Use row b of the first table, then column g of the second. Add the path through d and the path through e."><p>Your turn: P(g | b) = ?</p><template><p>0.5 × 0.4 + 0.5 × 0.5 = 0.20 + 0.25 = 0.45</p></template></div>
+<div class="ask" data-num="0.44" data-tol="0.0005" data-hint="Use row c: 0.6 to d and 0.4 to e. Each then goes on to g."><p>And P(g | c) = ?</p><template><p>0.6 × 0.4 + 0.4 × 0.5 = 0.24 + 0.20 = 0.44</p></template></div>
+
+<p><b>Step 2, add across.</b> Each start has probability 1/3, so include it in every path.</p>
+<div class="ask" data-num="0.4333" data-tol="0.004" data-hint="Multiply each of your three results by 1/3, then add them."><p>P(X₃ = g) = ?</p><template><p>(0.41 + 0.45 + 0.44) / 3 = 1.30 / 3 ≈ 0.433</p></template></div>
+
+<p><b>Step 3, backwards.</b> Your path over all paths.</p>
+<div class="ask" data-num="0.346" data-tol="0.005" data-hint="Top: the path through b, which is 1/3 × 0.45. Bottom: your answer to step 2." data-ok="The 1/3 cancels, leaving 0.45 / 1.30."><p>P(X₁ = b | X₃ = g) = ?</p><template><p>(1/3 × 0.45) / (1.30 / 3) = 0.45 / 1.30 ≈ 0.346</p><p>In the same way, a gives 0.41 / 1.30 ≈ 0.315 and c gives 0.44 / 1.30 ≈ 0.338. The three add to 1, up to rounding. <b>The most likely value of X₁ is b.</b></p></template></div>
+<p>All three share the same bottom line, so to find only the <em>most likely</em> value you can compare the tops. In the exam, write that reason down.</p>
+
+<h2>Without help</h2>
+<p>The same paper’s Problem 4a changes the starting probabilities to <b>1/2, 1/4, 1/4</b> for a, b, c. Use paper, and do not go back.</p>
+<div class="ask" data-choice><p>Given X₃ = g, which value of X₁ is now most likely?</p><ul>
+<li data-right data-why="Correct. a gives 0.205, against 0.1125 for b and 0.110 for c. The starting probabilities changed the answer.">X₁ = a</li>
+<li data-why="b still has the best chance of reaching g, but it now starts with only 1/4. Multiply by the starting probability.">X₁ = b</li>
+<li data-why="Compute start × P(g | start) for all three and compare.">X₁ = c</li></ul></div>
+<div class="ask" data-num="0.4795" data-tol="0.004" data-hint="Tops: 1/2 × 0.41, 1/4 × 0.45 and 1/4 × 0.44. Divide the first by the sum of all three."><p>P(X₁ = a | X₃ = g) = ?</p><template><p>0.205 / (0.205 + 0.1125 + 0.110) = 0.205 / 0.4275 ≈ 0.480</p></template></div>
+
+
+<h2>In the exam</h2>
+<ul><li><b>You see</b> arrows between X₁, X₂, X₃, and “given that X₃ = …”.</li><li><b>You write</b> one line for each start: start × chance to reach what you saw. Then the sum, then the share.</li><li><b>You check:</b> the three shares add to 1.</li></ul>
+
+<div class="end">
+<p><b>Tomorrow:</b> solve the exam problem again on blank paper before you open the next session. Recalling it after a gap is what makes it stay.</p>
+<p><b>Read next:</b> <span title="This file is only on your own computer">MIT 18.05, class 3 notes</span>, sections 4, 5 and 7. For more practice, try the <span title="This file is only on your own computer">class 3 problems</span> (<span title="This file is only on your own computer">solutions</span>).</p>
+<p><b>Stuck, or curious?</b> Ask me in the chat. I’m your teacher for this course, and you can send me your written working to check.</p>
+</div>
+</main><script>LESSON = "stats-lesson-1";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

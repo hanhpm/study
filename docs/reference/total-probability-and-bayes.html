@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference: Total probability and Bayes</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../lessons/0001-reasoning-backwards.html">Session 1</a></p>
+<h1>Total probability and Bayes</h1>
+<p>A₁, …, Aₙ must be a <b>partition</b>: exactly one of them happens.</p>
+<table>
+<tr><th>Rule</th><th style="text-align:left">Formula</th></tr>
+<tr><td>Conditional</td><td style="text-align:left">P(A | B) = P(A ∩ B) / P(B)</td></tr>
+<tr><td>Multiply along</td><td style="text-align:left">P(A ∩ B) = P(B | A) P(A)</td></tr>
+<tr><td>Add across</td><td style="text-align:left">P(B) = Σᵢ P(B | Aᵢ) P(Aᵢ)</td></tr>
+<tr><td>Bayes</td><td style="text-align:left">P(Aₖ | B) = P(B | Aₖ) P(Aₖ) / Σᵢ P(B | Aᵢ) P(Aᵢ)</td></tr></table>
+<h2>Network X₁ → X₂ → X₃: given X₃, find X₁</h2>
+<ol>
+<li>For each x₁: P(x₃ | x₁) = Σ P(x₃ | x₂) P(x₂ | x₁), adding over x₂.</li>
+<li>Multiply by the start: top(x₁) = P(x₃ | x₁) P(x₁).</li>
+<li>Most likely x₁: the largest top. Its probability: that top divided by the sum of the tops.</li></ol>
+<h2>Checks</h2>
+<ul>
+<li>In a matrix p(y | x), the direction that sums to 1 is one “given” value.</li>
+<li>Ignore an unobserved node with nothing observed below it: it sums to 1.</li>
+<li>Final probabilities over all x₁ add to 1.</li>
+<li>Drop the starting probabilities only when they are all equal.</li></ul>
+<p class="src">Sources: Lecture 1b, slides 4 and 18; MIT 18.05 class 3 notes.</p>
+</main></body></html>

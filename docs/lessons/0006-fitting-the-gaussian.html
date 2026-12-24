@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-US6jBiTvn+EiRamK/Da+8qDWpkgplNAJSm2qcSTG72Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 6: Fitting α and β</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 6 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>Fitting α and β</h1>
+<p class="lead">You will finish Problem 1 of paper B, with a trick that avoids long algebra.</p>
+<h2>Maths first: a product in disguise</h2>
+<p>For any two numbers, α² − β² = (α + β) × (α − β). Check with 5 and 3: 25 − 9 = 16, and 8 × 2 = 16.</p>
+<p>This turns one tangled thing into two simple ones.</p>
+<div class="ask" data-num="12" data-tol="0.01" data-hint="Multiply the two."><p>α + β = 6 and α − β = 2. Then α² − β² = ?</p><template><p>6 × 2 = 12. (α = 4 and β = 2: 16 − 4 = 12.)</p></template></div>
+<div class="ask" data-num="4" data-tol="0.01" data-hint="(6 + 2) / 2."><p>And back again: α is half of the sum of 6 and 2. α = ?</p><template><p>8 / 2 = 4. In the same way β = (6 − 2) / 2 = 2.</p></template></div>
+<h2>Clearing fractions</h2>
+<p>To solve −4/s + 8/s² = 0, multiply everything by s². Fractions vanish:</p><div class="eq">−4s + 8 = 0 &nbsp;⟹&nbsp; s = 2</div>
+<div class="ask" data-num="4" data-tol="0.001" data-hint="Multiply by s²: −3s + 12 = 0."><p>Your turn: −3/s + 12/s² = 0. s = ?</p><template><p>3s = 12, so s = 4</p></template></div>
+<h2>Problem 1b: the likelihood</h2>
+<p>Multiply n densities from session 5. The front factors become a power, the exponents add up. Write S = Σ(x<sub>i</sub>² + y<sub>i</sub>²) and P = Σ x<sub>i</sub> y<sub>i</sub>.</p>
+<div class="eq">L(α, β) = <span class="frac"><span>1</span><span>(2π)<sup>n</sup> (α² − β²)<sup>n/2</sup></span></span> exp( −<span class="frac"><span>α S − 2β P</span><span>2(α² − β²)</span></span> )</div>
+<p>We use this data: (1, 2), (2, 1), (−1, −2), (0, 1).</p>
+<div class="ask" data-num="16" data-tol="0.01" data-hint="Square all eight numbers and add them."><p>S = ?</p><template><p>5 + 5 + 5 + 1 = 16</p></template></div>
+<div class="ask" data-num="6" data-tol="0.01" data-hint="Multiply inside each pair, then add."><p>P = ?</p><template><p>2 + 2 + 2 + 0 = 6</p></template></div>
+<h2>Problem 1c: the trick</h2>
+<p>α and β are tangled in α² − β². Use their sum and difference: s = α + β and d = α − β. Then α² − β² = s·d, and the exponent splits into two separate parts:</p>
+<div class="eq">ℓ = −n log 2π − <span class="frac"><span>n</span><span>2</span></span> log s − <span class="frac"><span>Σ(x<sub>i</sub> + y<sub>i</sub>)²</span><span>4s</span></span> − <span class="frac"><span>n</span><span>2</span></span> log d − <span class="frac"><span>Σ(x<sub>i</sub> − y<sub>i</sub>)²</span><span>4d</span></span></div>
+<p>Each part has one unknown. For s:</p>
+<div class="eq">−<span class="frac"><span>n</span><span>2s</span></span> + <span class="frac"><span>Σ(x<sub>i</sub> + y<sub>i</sub>)²</span><span>4s²</span></span> = 0 &nbsp;⟹&nbsp; ŝ = <span class="frac"><span>Σ(x<sub>i</sub> + y<sub>i</sub>)²</span><span>2n</span></span>, &nbsp;and in the same way&nbsp; <span class="hat">d̂</span> = <span class="frac"><span>Σ(x<sub>i</sub> − y<sub>i</sub>)²</span><span>2n</span></span></div>
+<p>Go back with α = (s + d)/2 and β = (s − d)/2. The squares combine to:</p>
+<div class="eq">α̂ = <span class="frac"><span>Σ(x<sub>i</sub>² + y<sub>i</sub>²)</span><span>2n</span></span>, &nbsp;&nbsp; β̂ = <span class="frac"><span>Σ x<sub>i</sub> y<sub>i</sub></span><span>n</span></span></div>
+<div class="ask" data-num="2" data-tol="0.01" data-hint="S / (2n) with n = 4."><p>For our four points, α̂ = ?</p><template><p>16 / 8 = 2</p></template></div>
+<div class="ask" data-num="1.5" data-tol="0.01" data-hint="P / n."><p>And β̂ = ?</p><template><p>6 / 4 = 1.5</p></template></div>
+<div class="ask" data-choice><p>Is this pair allowed?</p><ul><li data-why="Then α² − β² would be 0 and the density would not exist.">No, both must be equal</li><li data-right data-why="Correct. 2 &gt; 1.5, so α² − β² is positive.">Yes, since α̂ is above |β̂|</li><li data-why="β may have either sign.">No, β̂ must be negative</li></ul></div>
+<h2>The remark about Newton</h2>
+<p>The paper says: if you cannot solve it by hand, give the Newton algorithm. Here you can solve it, so do. Still, know the rule from <span title="This file is only on your own computer">Lecture 5, slide 13</span>:</p>
+<div class="eq">θ<sup>(t+1)</sup> = θ<sup>(t)</sup> − <span class="frac"><span>ℓ′(θ<sup>(t)</sup>)</span><span>ℓ″(θ<sup>(t)</sup>)</span></span></div>
+<p>With two unknowns, replace ℓ′ by the gradient ∇ℓ and divide by the matrix of second derivatives H: θ<sup>(t+1)</sup> = θ<sup>(t)</sup> − H⁻¹ ∇ℓ. Start with α &gt; |β| and stop when the change is small.</p>
+<div class="ask" data-num="1.75" data-tol="0.001" data-hint="ℓ′(2) = −1 and ℓ″(2) = −4." data-ok="The true answer is √3 ≈ 1.732, so one step is already close."><p>Practice one step: ℓ′(θ) = 3 − θ², starting at θ = 2. Then ℓ″ = −2θ. The next θ = ?</p><template><p>2 − (−1)/(−4) = 2 − 0.25 = 1.75</p></template></div>
+<div class="ask" data-self><p>On paper: write L, the split with s and d, and both estimators.</p><template><p>Check with Back and “Look back”. The three things worth marks: the correct L, setting the derivatives to zero, and α̂ = Σ(x² + y²)/(2n), β̂ = Σxy/n.</p></template></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “estimate α and β” from n pairs.</li><li><b>You write</b> L first, even if you get stuck later. Then s = α + β, d = α − β and the two estimators.</li><li><b>You check:</b> α̂ is at least as large as |β̂|.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">Lecture 5, slide 13</span> for Newton’s method.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-6";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

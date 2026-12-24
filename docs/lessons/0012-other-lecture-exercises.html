@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gBCNCMHhyJ/OpqkhFOq67e9v3SxOZKK5JmgNK5OzDMc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<script src="../assets/guard.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 12: Three more lecture exercises</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<p class="nav"><a href="../index.html">Today</a> · Session 12 of 14 · <a href="index.html">All sessions</a> · <a href="../reference/two-page-sheet.html">Two-page sheet</a></p>
+<h1>Three more lecture exercises</h1>
+<p class="lead">These did not appear in the two papers you have, but they are exercises on the slides, so they could. Learn the recipe, not the proofs.</p>
+<h2>Maths first: powers add up</h2>
+<p>θ² × θ³ = (θθ)(θθθ) = θ⁵. When you multiply, the powers add.</p>
+<div class="ask" data-num="8" data-tol="0.001" data-hint="1 + 7."><p>θ¹ × θ⁷ = θ to the power ?</p><template><p>8</p></template></div>
+<h2>Averages are calmer than single numbers</h2>
+<p>One value of N(θ, 1) typically lies about 1 away from θ. The average of n values lies only about <b>1/√n</b> away.</p>
+<div class="ask" data-num="0.1" data-tol="0.001" data-hint="√100 = 10."><p>n = 100. The average typically lies about how far from θ?</p><template><p>1 / 10 = 0.1</p></template></div>
+<p>A test asks one question: <b>how many of those typical distances is my average away from H₀?</b> About 2 or more is suspicious.</p>
+<h2>Posterior for a coin</h2>
+<p><span title="This file is only on your own computer">Lecture 5+6+7, slide 22</span>: X ∼ Ber(θ), prior θ ∼ Beta(a, b). Posterior ∝ prior × likelihood. The powers add:</p>
+<div class="eq">θ<sup>a−1</sup>(1 − θ)<sup>b−1</sup> × θ<sup>Σx</sup>(1 − θ)<sup>n−Σx</sup> &nbsp;⟹&nbsp; θ | data ∼ Beta(a + Σx, b + n − Σx)</div>
+<p>The mean of Beta(A, B) is A / (A + B).</p>
+<div class="ask" data-num="0.6429" data-tol="0.003" data-hint="The posterior is Beta(2 + 7, 2 + 3)." data-ok="It lies between the prior mean 0.5 and the data, 0.7."><p>Prior Beta(2, 2), then 7 heads in 10 tosses. The posterior mean = ?</p><template><p>9 / (9 + 5) = 9/14 ≈ 0.643</p></template></div>
+<h2>The z-test</h2>
+<p><span title="This file is only on your own computer">Lecture 10, Exercise 5.1</span>: X ∼ N(θ, 1), H₀: θ = 0 against H₁: θ &gt; 0. Reject if x̄ &gt; k. Under H₀, x̄ ∼ N(0, 1/n), so √n·x̄ is standard normal:</p>
+<div class="eq">k = <span class="frac"><span>1.645</span><span>√n</span></span> for α = 0.05, &nbsp;&nbsp; pow(θ) = 1 − Φ(1.645 − √n θ)</div>
+<div class="ask" data-num="0.329" data-tol="0.001" data-hint="√25 = 5."><p>With n = 25, k = ?</p><template><p>1.645 / 5 = 0.329</p></template></div>
+<div class="ask" data-choice><p>What happens to the power when n grows, for a fixed θ above 0?</p><ul><li data-why="That is the value at θ = 0.">It falls towards 0.05</li><li data-right data-why="Correct. More data make a real effect easier to detect.">It rises towards one</li><li data-why="n appears in √n θ.">It stays just the same</li></ul></div>
+<h2>The t-test</h2>
+<p>Exercise 5.2: 10 cars, x̄ = 26.4, s = 3.5. H₀: μ = 30 against H₁: μ &lt; 30. σ is unknown, so use t with n − 1 = 9 degrees of freedom.</p>
+<div class="ask" data-num="-3.2526" data-tol="0.01" data-hint="s / √10 ≈ 1.107. Keep the minus sign."><p>t = (x̄ − 30) / (s / √10) = ? (√10 ≈ 3.162)</p><template><p>−3.6 / 1.107 ≈ −3.25</p></template></div>
+<div class="ask" data-choice><p>The 5% limit for 9 degrees of freedom is −1.833. Your conclusion?</p><ul><li data-why="−3.25 is beyond the limit, on the side of H₁.">Do not reject H₀</li><li data-why="A test never proves H₀.">H₀ is proved true</li><li data-right data-why="Correct. The data speak against the advertised 30 mpg.">Reject H₀</li></ul></div>
+<h2>In the exam</h2>
+<ul><li><b>You see</b> “posterior”, “prior”, or a sample mean with a claim to test.</li><li><b>You write</b> the hypotheses, the formula, the number, then a sentence: “We reject H₀” or “We do not reject H₀”.</li><li><b>You check:</b> a posterior mean lies between the prior mean and the data.</li></ul>
+<div class="end">
+<p><b>If you want more:</b> <span title="This file is only on your own computer">MIT class 18 problems</span> (<span title="This file is only on your own computer">solutions</span>) on t-tests, <span title="This file is only on your own computer">class 13 problems</span> (<span title="This file is only on your own computer">solutions</span>) on posteriors.</p>
+<p><b>Stuck?</b> Ask me in the chat, or send me a photo of your written working.</p>
+</div>
+</main><script>LESSON = "stats-lesson-12";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>
