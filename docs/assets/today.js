@@ -53,7 +53,7 @@
 
   var before = null; // boxes finished the last time the page was drawn, to celebrate only new ones
   function draw() {
-    var b = S.book(), s = b.s, t = S.today(), st = S.streak(t, null, b), wk = S.week(b), short = !!s.short[t], away = !!st.last && st.last < t && !st.now;
+    S.settle(); var b = S.book(), s = b.s, t = S.today(), st = S.streak(t, null, b), wk = S.week(b), short = !!s.short[t], away = !!st.last && st.last < t && !st.now;
     var all = S.board(null, b).map(function (x) { var k = TASKS[x.id]; return Object.assign({ id: x.id, done: x.done, sub: k.sub, tone: k.tone, hand: (s.did[t] || []).indexOf(x.id) >= 0 }, k.get(b)); });
     var ok = all.filter(function (x) { return x.done; }).length, left = all.length - ok, next = all.find(function (x) { return !x.done; });
     var head = !left ? ['Bạn thắng hôm nay rồi!', '+1 streak. Nghỉ thôi, mai chơi tiếp.'] : ok ? ['Còn ' + left + ' ô nữa là thắng', 'Xong hết thì streak lên ' + (st.now + 1) + ' ngày.'] :
@@ -66,7 +66,7 @@
         '<a class="go" href="' + x.href + '">' + (x.done ? 'Chơi thêm' : x.bar ? 'Chơi tiếp' : 'Bắt đầu') + '</a>' + (x.done && !x.hand ? '<span class="mark"></span>' : '<button class="mark" data-mark="' + x.id + '" type="button">' + (x.done ? 'Bỏ đánh dấu' : 'Đánh dấu đã xong') + '</button>') + '</li>'; }).join('') + '</ul>' +
       '<div class="foot"><ol class="path" aria-label="7 ngày gần đây">' + path + '</ol>' +
       '<div class="duel"><p><b>' + wk.now + '</b> điểm tuần này' + (wk.last ? wk.now > wk.last ? '. Bạn đã thắng tuần trước (' + wk.last + ')!' : '. Cần ' + (wk.last + 1) + ' để thắng tuần trước.' : '') + '</p>' + (wk.last ? '<div class="meter"><i style="width:' + Math.min(100, wk.now / (wk.last + 1) * 100) + '%"></i></div>' : '') + '</div>' +
-      '<div class="tools">' + (left ? '<button id="short" type="button" aria-pressed="' + short + '">' + (short ? 'Về bản đầy đủ' : 'Mệt? Chơi bản ngắn') + '</button>' : '') + '<button id="hear" type="button">Nghe lúc rảnh' + (H.length ? ' ✓' : '') + '</button><button id="open" type="button">Ghi chú' + (s.notes.length ? ' (' + s.notes.length + ')' : '') + '</button><button id="move" type="button">Chuyển máy</button></div></div><p class="say" role="status">' + (short && left ? 'Bản ngắn: ' + S.SHORT_STATS + ' câu đúng Statistics, 5 câu mỗi ngoại ngữ rồi dừng. Vẫn được +1 streak.' : '') + '</p>';
+      '<div class="tools">' + (left ? '<button id="short" type="button" aria-pressed="' + short + '">' + (short ? 'Về bản đầy đủ' : 'Mệt? Chơi bản ngắn') + '</button>' : '') + '<button id="hear" type="button">Nghe lúc rảnh' + (H.length ? ' ✓' : '') + '</button><button id="open" type="button">Ghi chú' + (s.notes.length ? ' (' + s.notes.length + ')' : '') + '</button></div></div><p class="say" role="status">' + (short && left ? 'Bản ngắn: ' + S.SHORT_STATS + ' câu đúng Statistics, 5 câu mỗi ngoại ngữ rồi dừng. Vẫn được +1 streak.' : '') + '</p>';
     before = all.filter(function (x) { return x.done; }).map(function (x) { return x.id; });
 
     box.querySelectorAll('[data-mark]').forEach(function (a) { a.onclick = function () { var id = a.dataset.mark, x = step(); change(function (s) {
@@ -77,7 +77,6 @@
     var sh = $('#short'); if (sh) sh.onclick = function () { change(function (s) { if (s.short[t]) delete s.short[t]; else s.short[t] = 1; }); $('#short') && $('#short').focus(); };
     $('#hear').onclick = function () { videos(); dlg.showModal(); };
     $('#open').onclick = function () { notes(); dlg.showModal(); dlg.querySelector('input').focus(); };
-    $('#move').onclick = function () { Transfer.fill(dlg, draw); dlg.showModal(); };
   }
 
   var dlg = document.createElement('dialog'); dlg.className = 'notes'; dlg.setAttribute('aria-label', 'Ghi chú'); document.body.appendChild(dlg);
@@ -96,24 +95,24 @@
     dlg.querySelector('form').onsubmit = function (e) { e.preventDefault(); var v = this.x.value.trim(); if (!v) return; change(function (s) { s.notes.push({ id: 'n' + Date.now(), t: v }); }); notes(); dlg.querySelector('input').focus(); };
   }
 
+  var me = document.getElementById('profile');
   var tabs = document.querySelectorAll('.tabs a[href^="#"]'), lib = document.getElementById('library'), search = document.getElementById('q');
   if (lib) search.addEventListener('input', function () { lib.classList.toggle('searching', !!search.value.trim()); });
   function show() {
-    if (!lib) { tabs.forEach(function (a) { a.setAttribute('aria-current', 'page'); }); return draw(); }
-    var inLib = /^#(library|s\d\d|paths)$/.test(location.hash);
-    box.hidden = inLib; lib.hidden = !inLib; document.documentElement.classList.toggle('in-library', inLib);
-    tabs.forEach(function (a) { if ((a.hash === '#library') === inLib) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var inLib = !!lib && /^#(library|s\d\d|paths)$/.test(location.hash), inMe = location.hash === '#profile', at = inLib ? '#library' : inMe ? '#profile' : '#today';
+    box.hidden = inLib || inMe; me.hidden = !inMe; if (lib) lib.hidden = !inLib; document.documentElement.classList.toggle('in-library', inLib);
+    tabs.forEach(function (a) { if (a.hash === at) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (inLib) {
       var one = location.hash !== '#library' && document.querySelector(location.hash);
       if (search.value) { search.value = ''; search.oninput(); }
       lib.className = one ? 'one' : ''; lib.querySelectorAll('section').forEach(function (s) { s.classList.toggle('open', s === one); }); recent();
-    } else draw();
+    } else if (inMe) Profile.draw(me, STATS.map(function (x) { return { t: x[2], done: flag(x[0]), open: !!open(x[0]) }; })); else draw();
     window.scrollTo(0, 0);
   }
   function recent() { var o = S.load().opened, r = document.getElementById('recent'); r.hidden = !o.length; r.innerHTML = 'Mở gần đây: ' + o.map(function (x) { return '<a href="' + esc(x.h) + '">' + esc(x.t) + '</a>'; }).join(' '); }
   if (lib) lib.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a || a.hash && a.pathname === location.pathname || a.closest('.site')) return; var h = a.getAttribute('href'), name = a.classList.contains('m') ? a.closest('h2').firstChild.textContent.trim() : a.textContent.trim(), s = S.load(); s.opened = [{ h: h, t: name }].concat(s.opened.filter(function (x) { return x.h !== h; })).slice(0, 3); S.save(s); });
   window.addEventListener('hashchange', show);
-  function refresh() { if (!box.hidden && !document.hidden) draw(); }
-  document.addEventListener('visibilitychange', refresh); window.addEventListener('pageshow', function (e) { if (e.persisted) show(); }); window.addEventListener('storage', refresh);
+  function refresh() { if (!document.hidden && (!box.hidden || !me.hidden)) show(); }
+  document.addEventListener('visibilitychange', refresh); window.addEventListener('pageshow', function (e) { if (e.persisted) show(); }); window.addEventListener('storage', refresh); window.addEventListener('store-recovered', refresh);
   show();
 })();

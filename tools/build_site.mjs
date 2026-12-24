@@ -20,7 +20,7 @@ const script = f => names(uncomment((special[f] || (x => x))(read(f))));
 // ---------- Pages ----------
 const sha = x => "'sha256-" + crypto.createHash('sha256').update(x, 'utf8').digest('base64') + "'";
 // Nothing from other sites runs here, no page may send data anywhere (connect-src), and there are no workers or WebAssembly, which coin miners need.
-const csp = html => ["default-src 'none'", "script-src 'self' " + [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => sha(m[1])).join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "media-src 'self' blob:", "manifest-src 'self'", "connect-src 'none'", "worker-src 'none'", "frame-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].map(x => x.trim()).join('; ');
+const csp = html => ["default-src 'none'", "script-src 'self' " + [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => sha(m[1])).join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "media-src 'self' blob:", "connect-src 'none'", "worker-src 'none'", "frame-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].map(x => x.trim()).join('; ');
 function page(html, up) {
   html = names(html).replace(/<!--[\s\S]*?-->/g, '');
   // Links to files that are not on the website become plain text.
@@ -28,8 +28,7 @@ function page(html, up) {
   const head = `<meta http-equiv="Content-Security-Policy" content="${csp(html)}">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <script src="${up}assets/guard.js"></script>
-<link rel="manifest" href="${up}manifest.webmanifest"><link rel="icon" type="image/png" href="${up}assets/icon-192.png"><link rel="apple-touch-icon" href="${up}assets/icon-180.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<link rel="icon" type="image/png" href="${up}assets/icon.png">
 <meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
 `;
   return swap(html, /(<meta charset="utf-8">\s*)/i, (_, m) => m.trim() + '\n' + head, 'charset');
@@ -39,8 +38,8 @@ function home() {
   return `<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Học mỗi ngày</title>
 ${style}<link rel="stylesheet" href="assets/today.css"></head>
-<body><nav class="tabs" aria-label="Chính"><a href="#today">Hôm nay</a><a href="lessons/index.html">Statistics</a><a href="${EN}/index.html">IELTS</a><a href="${FR}/index.html">Tiếng Pháp</a></nav>
-<div id="today"><noscript>Trang này cần JavaScript.</noscript></div>
+<body><nav class="tabs" aria-label="Chính"><a href="#today">Hôm nay</a><a href="lessons/index.html">Statistics</a><a href="${EN}/index.html">IELTS</a><a href="${FR}/index.html">Tiếng Pháp</a><a href="#profile">Hồ sơ</a></nav>
+<div id="today"><noscript>Trang này cần JavaScript.</noscript></div><div id="profile" hidden></div>
 ${js}
 </body></html>
 `;
@@ -52,12 +51,11 @@ put('.nojekyll', '');
 put('index.html', page(home(), ''));
 put('404.html', `<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Không có trang này</title></head>
-<body style="font:18px/1.5 system-ui,sans-serif;margin:3rem 1.5rem"><p>Không có trang này. Hãy mở lại trang Hôm nay từ biểu tượng trên màn hình.</p></body></html>
+<body style="font:18px/1.5 system-ui,sans-serif;margin:3rem 1.5rem"><p>Không có trang này. <a href="/study/">Về trang Hôm nay</a></p></body></html>
 `);
-for (const f of ['streak.js', 'today.js', 'transfer.js', 'videos.js', 'practice.js', 'practice-site/engine.js', 'practice-site/path.js', 'practice-site/app.js']) put('assets/' + f, script('assets/' + f));
+for (const f of ['store.js', 'streak.js', 'today.js', 'profile.js', 'videos.js', 'practice.js', 'practice-site/engine.js', 'practice-site/path.js', 'practice-site/app.js']) put('assets/' + f, script('assets/' + f));
 for (const f of ['style.css', 'today.css', 'practice-site/style.css']) put('assets/' + f, read('assets/' + f).replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
-for (const f of ['guard.js', 'icon-180.png', 'icon-192.png', 'icon-512.png']) put('assets/' + f, fs.readFileSync(path.join(ROOT, 'tools/web', f)));
-put('manifest.webmanifest', JSON.stringify({ name: 'Học mỗi ngày', short_name: 'Học mỗi ngày', lang: 'vi', start_url: './index.html', scope: './', display: 'standalone', background_color: '#f4f7f8', theme_color: '#f4f7f8', icons: [192, 512].map(n => ({ src: `assets/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }, null, 1) + '\n');
+for (const f of ['guard.js', 'icon.png']) put('assets/' + f, fs.readFileSync(path.join(ROOT, 'tools/web', f)));
 
 for (const d of ['lessons', 'reference']) for (const f of fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.html'))) {
   let s = read(d + '/' + f).replace(/\bUSTH\s+/g, '');

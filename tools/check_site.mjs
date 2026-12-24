@@ -9,12 +9,12 @@ const site = walk(OUT), have = new Set(site), all = site.concat(walk(path.join(R
 let staged = []; try { staged = execFileSync('git', ['-c', 'core.quotepath=off', 'ls-files'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean); } catch { /* no repository yet */ }
 staged.forEach(f => no(/^(docs|tools)\/|^(README\.md|\.gitignore|\.gitattributes)$/.test(f), 'must not be in git: ' + f));
 // 2. File types. A copied book or archive has another ending.
-site.forEach(f => { no(/\.(html|js|css|mp3|png|webmanifest)$|\/\.nojekyll$/.test(f), 'file type not allowed: ' + f); no(fs.statSync(path.join(ROOT, f)).size < 5e6, 'too large for a page file: ' + f); if (f.endsWith('.mp3')) no(/^docs\/(english\/ielts|french\/delf)\/audio\/(path\/)?[\w-]+\.mp3$/.test(f), 'audio from elsewhere: ' + f); });
+site.forEach(f => { no(/\.(html|js|css|mp3|png)$|\/\.nojekyll$/.test(f), 'file type not allowed: ' + f); no(fs.statSync(path.join(ROOT, f)).size < 5e6, 'too large for a page file: ' + f); if (f.endsWith('.mp3')) no(/^docs\/(english\/ielts|french\/delf)\/audio\/(path\/)?[\w-]+\.mp3$/.test(f), 'audio from elsewhere: ' + f); });
 // 3. Secrets and private details
 const SECRET = { 'GitHub token': /gh[pousr]_\w{20,}|github_pat_\w{20,}/, 'API key': /sk-[\w-]{20,}|AIza[\w-]{30,}|AKIA[0-9A-Z]{16}|xox[baprs]-[\w-]+|hf_\w{20,}/, 'private key': /-----BEGIN [A-Z ]*PRIVATE KEY/, 'login token': /eyJ[\w-]{20,}\.[\w-]{10,}/, 'password': /(password|passwd|secret|api_?key)\s*[:=]\s*['"][^'"]{6,}/i };
 const PRIVATE = { 'path on the computer': /\b[A-Z]:[\\/](Users|Downloads)|USTH-MASTER|file:\/\/\//, 'book or paper on the computer': /[\w)%-]{3,}\.(pdf|docx|epub|cbz)\b/i, 'private note': /\bADHD\b|the learner (is|has|does|writes|said)|weak in maths/i };
 const MAIL = /[\w.+-]+@[\w-]+\.[a-z]{2,}/gi, SAMPLE = new Set(['robin@mail.fr', 'lan@mail.fr', 'recrutement@mdm.fr', 'lan.pham@gmail.com', 'caroline@webzine.ch', 'lan@fmail.fr', 'correspond@nce.com']); // made up for the exercises
-for (const f of all.filter(f => /\.(html|js|mjs|css|md|webmanifest)$|\.git/.test(f))) {
+for (const f of all.filter(f => /\.(html|js|mjs|css|md)$|\.git/.test(f))) {
   const s = fs.readFileSync(path.join(ROOT, f), 'utf8'), own = f === 'tools/check_site.mjs' || f === 'tools/build_site.mjs';
   for (const k in SECRET) no(!SECRET[k].test(s), `${k} in ${f}`);
   if (!own) { for (const k in PRIVATE) { const m = s.match(PRIVATE[k]); no(!m, `${k} in ${f}: ${m && m[0].slice(0, 80)}`); } (s.match(MAIL) || []).forEach(m => no(SAMPLE.has(m), `e-mail address in ${f}: ${m}`)); }

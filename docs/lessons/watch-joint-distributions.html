@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uLZG24cL73w6X6sPkV50U4jsoiQydYvuvtg4d9N79QM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uLZG24cL73w6X6sPkV50U4jsoiQydYvuvtg4d9N79QM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <script src="../assets/guard.js"></script>
-<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Học mỗi ngày">
+<link rel="icon" type="image/png" href="../assets/icon.png">
 <meta name="theme-color" content="#f4f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13191b" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Watch: Joint, conditional and marginal</title><link rel="stylesheet" href="../assets/style.css"></head>
@@ -17,4 +16,4 @@
 <p>Fifty minutes is long. You may stop halfway, note the time and finish tomorrow: <button type="button" data-half>Half watched, enough for today</button></p>
 <h2>After watching</h2>
 <table><tr><th></th><th>Y = 0</th><th>Y = 1</th></tr><tr><td>X = 0</td><td>0.3</td><td>0.1</td></tr><tr><td>X = 1</td><td>0.2</td><td>0.4</td></tr></table><div class="ask" data-num="0.5" data-tol="0.001" data-hint="Add the column."><p>P(Y = 1) = ?</p><template><p>0.1 + 0.4 = 0.5</p></template></div><div class="ask" data-num="0.8" data-tol="0.001" data-hint="Keep the column Y = 1 and divide by its total."><p>P(X = 1 | Y = 1) = ?</p><template><p>0.4 / 0.5 = 0.8</p></template></div><div class="ask" data-choice><p>Are X and Y independent?</p><ul><li data-why="Every joint table adds to 1.">Yes, the table adds to 1</li><li data-right data-why="Correct. P(X = 1) = 0.6, but knowing Y = 1 moves it to 0.8.">No, since 0.8 is not 0.6</li><li data-why="Zeros are not needed for independence or dependence.">No, since no cell is zero</li></ul></div>
-</main><script>LESSON = "stats-video-4";</script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>
+</main><script>LESSON = "stats-video-4";</script><script src="../assets/store.js"></script><script src="../assets/streak.js"></script><script src="../assets/practice.js"></script></body></html>

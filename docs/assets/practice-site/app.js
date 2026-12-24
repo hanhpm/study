@@ -4,17 +4,16 @@
   var lib = E.library({ VOCAB: window.VOCAB, GRAMMAR: window.GRAMMAR, TOPICS: window.TOPICS, PHRASALS: window.PHRASALS, COLLOCATIONS: window.COLLOCATIONS, VERBS: window.VERBS });
   var STORE = C.store, SET = 20;
 
-  var state = load(), saveFailed = false;
-  function load() {
-    try { var s = JSON.parse(localStorage.getItem(STORE)); if (E.validState(s)) return s; } catch (e) { /* first visit, or storage blocked */ }
-    return E.newState();
-  }
+  var seenRaw, state = load(), saveFailed = false; Study.settle();
+  function load() { var s = Store.get(STORE); seenRaw = Store.raw(STORE); return s || E.newState(); }
   function save() {
+    var now = Store.raw(STORE); if (now !== seenRaw && now !== null) { var other = Store.get(STORE); if (other) Store.merge(STORE, state, other); }
     if (state.log.length > 1500) state.log.splice(0, state.log.length - 1500);
-    try { localStorage.setItem(STORE, JSON.stringify(state)); }
-    catch (e) { if (!saveFailed) { saveFailed = true; toast('Trình duyệt không lưu được tiến độ. Hãy vào Lịch sử và tải bản sao lưu.'); } }
+    if (Store.set(STORE, state)) seenRaw = Store.raw(STORE);
+    else if (!saveFailed) { saveFailed = true; toast('Trình duyệt không lưu được tiến độ. Hãy vào Hồ sơ và lưu ra tệp.'); }
   }
   window.addEventListener('storage', function (e) { if (e.key === STORE && !session) { state = load(); route(); } });
+  window.addEventListener('store-recovered', function (e) { if (e.detail.key !== STORE) return; Store.merge(STORE, state, Store.get(STORE)); save(); toast('Dữ liệu bị hỏng đã được lấy lại từ bản tự lưu.'); if (!session) route(); });
 
   function today() { return E.dateKey(new Date()); }
   function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4500); }
@@ -309,23 +308,8 @@
     var st = E.streak(state, today()), n = 0, ok = 0, days = Object.keys(state.days); days.forEach(function (d) { n += state.days[d].n; ok += state.days[d].ok; });
     render('<h1>Lịch sử học</h1><div class="tiles"><div><b>' + st.now + '</b>streak hiện tại</div><div><b>' + st.best + '</b>streak dài nhất</div><div><b>' + days.length + '</b>ngày đã học</div><div><b>' + n.toLocaleString('vi') + '</b>câu đã làm</div><div><b>' + pct(ok, n) + '%</b>tỉ lệ đúng</div></div>' +
       '<h2>26 tuần gần đây</h2>' + heat() + '<h2>Nhật ký</h2>' + (state.log.length ? state.log.slice(-shown).reverse().map(entry).join('') + (state.log.length > shown ? '<p><button id="more" type="button">Xem thêm</button></p>' : '') : '<p class="muted">Chưa có buổi học nào. Làm xong bài đầu tiên, nhật ký sẽ hiện ở đây.</p>') +
-      '<h2>Sao lưu</h2><p>Tiến độ chỉ nằm trong trình duyệt này. Xoá dữ liệu trình duyệt là mất, nên hãy tải bản sao lưu mỗi tuần.</p><p class="row"><button id="exp" type="button">Tải bản sao lưu</button><button id="imp" type="button">Khôi phục từ tệp</button><input type="file" id="file" accept=".json,application/json" hidden></p>');
+      '<p class="row"><a class="btn" href="../../index.html#profile">Hồ sơ và sao lưu</a></p>');
     var m = document.getElementById('more'); if (m) m.onclick = function () { shown += 50; history(); };
-    document.getElementById('exp').onclick = function () { var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify({ site: STORE, state: state })], { type: 'application/json' })); a.href = url; a.download = C.file + '-' + today() + '.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000); };
-    var file = document.getElementById('file'); document.getElementById('imp').onclick = function () { file.click(); };
-    file.onchange = function () {
-      if (!file.files[0]) return;
-      file.files[0].text().then(function (x) {
-        var s; try { s = JSON.parse(x); } catch (e) { s = null; }
-        file.value = '';
-        if (s && s.both) s = { site: STORE, state: s.both[STORE] };
-        if (s && s.site && s.site !== STORE) return toast('Tệp này là bản sao lưu của trang học khác.');
-        if (s && s.site) s = s.state; else if (FR) s = null;
-        if (!E.validState(s)) return toast('Tệp này không phải bản sao lưu của trang.');
-        if (!confirm('Thay tiến độ hiện tại (' + state.log.length + ' buổi) bằng bản sao lưu (' + s.log.length + ' buổi)?')) return;
-        state = Study.clean(s, ['text', 'wrong']); save(); chrome(); history(); toast('Đã khôi phục.');
-      });
-    };
   }
 
   function history_(h) { window.history.replaceState(null, '', h); }

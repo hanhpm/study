@@ -27,11 +27,14 @@
     f21: 'aider,malade,fatigué,médecin,pharmacie,tête,ventre,dormir', f07: 'marché,acheter,prix,kilo,cher,fruit,payer', f11: 'appartement,chambre,cuisine,loyer,étage,fenêtre,lit', f12: 'saison,été,pluie,froid,hiver,soleil,vent',
     f13: 'billet,gare,avion,voyager,train,hôtel,bagage', f14: 'pouvoir,devoir,fête,cadeau,inviter,libre,vouloir', f19: 'chemise,pantalon,porter,essayer,robe,chaussure,taille'
   };
-  var by = {}, saved = null, order = [];
+  var by = {};
   all.forEach(function (d) { by[d.id] = d; if (WORDS[d.id]) d.words = WORDS[d.id].split(','); });
   by.f12.vi = 'Thời tiết, và ôn lại A1'; by.f12.can = 'nói về thời tiết và ôn lại những câu A1 hay sai'; by.f12.tip.note = 'Các câu ngữ pháp dưới đây trộn lại những bài A1 đã học.';
+  (window.orderFrench = function () {
+  var saved = null, order = [];
   try { saved = JSON.parse(localStorage.getItem('francais-v1')).path.done; } catch (e) { saved = null; }
   CH.a1.split(' ').forEach(function (id) { if (id === 'c02' && saved) ['f02', 'f03', 'f05'].forEach(function (x) { if (saved[x]) order.push([x, 'a1']); }); order.push([id, 'a1']); });
   ['a2', 'b1'].forEach(function (c) { CH[c].split(' ').forEach(function (id) { order.push([id, c]); }); });
   window.PATHS.fr = order.map(function (o) { by[o[0]].ch = o[1]; return by[o[0]]; });
+  })();
 })();

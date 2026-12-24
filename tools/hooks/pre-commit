@@ -1,3 +1,4 @@
 #!/bin/sh
-# Stops a commit that would publish a book, a secret or a broken page.
+# Stops a commit that would publish a book, a secret, a broken page or broken storage rules.
+node tools/test_store.mjs > /dev/null || { echo 'Storage tests failed: node tools/test_store.mjs'; exit 1; }
 exec node tools/check_site.mjs
